@@ -1,0 +1,44 @@
+@using malefashion.Models
+@model CONTACTS
+@{
+    ViewBag.Title = "Chi tiết liên hệ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Chi tiết liên hệ #@Model.CONTACT_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Contact")">Quay lại</a>
+        <a class="btn btn-primary btn-sm ms-2" href="@Url.Action("Edit","Contact", new { id = Model.CONTACT_ID })">Cập nhật trạng thái</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {<div class="alert alert-danger">@ViewBag.Error</div>}
+    @if (ViewBag.Success != null)
+    {<div class="alert alert-success">@ViewBag.Success</div>}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Người gửi</label>
+                    <div class="p-2 bg-light rounded border">
+                        <div><strong>@Model.NAME</strong></div>
+                        <div>@Model.EMAIL</div>
+                        <div>Thành viên: @(Model.USERS != null ? $"[{Model.USER_ID}] {Model.USERS.FIRST_NAME} {Model.USERS.LAST_NAME}" : "Khách vãng lai")</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Thông tin</label>
+                    <div class="p-2 bg-light rounded border">
+                        <div>Trạng thái: @Model.STATUS</div>
+                        <div>Ngày gửi: @(Model.CREATED_AT.HasValue ? Model.CREATED_AT.Value.ToString("dd/MM/yyyy HH:mm") : "")</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Nội dung tin nhắn</label>
+                    <textarea class="form-control" rows="6" readonly>@Model.MESSAGE</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

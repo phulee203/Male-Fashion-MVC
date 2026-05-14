@@ -1,0 +1,227 @@
+﻿@using malefashion.Models
+@model CategoryViewModel
+
+@{
+    ViewBag.Title = "Quản lý Danh mục";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <h4 class="mb-4 fw-bold">Quản lý Danh mục sản phẩm</h4>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-check-circle me-1"></i> @ViewBag.Success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Danh mục cha</span>
+                    <button class="btn btn-sm btn-light text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#addCategoryForm">
+                        <i class="fas fa-plus"></i> Thêm
+                    </button>
+                </div>
+
+                <div class="collapse" id="addCategoryForm">
+                    <div class="card-body bg-light border-bottom">
+                        <form method="POST" action="@Url.Action("Store")">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-2">
+                                <label class="small fw-bold">Tên danh mục</label>
+                                <input type="text" name="CATEGORY_NAME" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="small fw-bold">Chọn cha (tuỳ chọn)</label>
+                                <select name="PARENT_ID" class="form-select form-select-sm">
+                                    <option value="0">-- Là danh mục gốc --</option>
+                                    @if (Model.ParentCategories != null)
+                                    {
+                                        foreach (var cat in Model.ParentCategories)
+                                        {
+                                            <option value="@cat.CATEGORY_ID">@cat.CATEGORY_NAME</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <button class="btn btn-dark btn-sm w-100">Lưu mới</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    @using (Html.BeginForm("Index", "Category", FormMethod.Post, new { @class = "p-2 border-bottom" }))
+                    {
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="parent_search" class="form-control" placeholder="Tìm kiếm cha...">
+                            <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">ID</th>
+                                    <th>Tên</th>
+                                    <th>Số con</th>
+                                    <th class="text-end pe-3" width="150">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.ParentCategories != null)
+                                {
+                                    foreach (var cat in Model.ParentCategories)
+                                    {
+                                        <tr>
+                                            <td class="ps-3">@cat.CATEGORY_ID</td>
+                                            <td class="fw-bold">@cat.CATEGORY_NAME</td>
+                                            <td><span class="badge bg-secondary">@cat.CATEGORIES1.Count</span></td>
+                                            <td class="text-end pe-3">
+                                                <a href="@Url.Action("Index", new { parent_id = cat.CATEGORY_ID })"
+                                                   class="btn btn-icon btn-sm btn-info text-white" title="Xem danh mục con">
+                                                    <i class="fas fa-list"></i>
+                                                </a>
+
+                                                <button class="btn btn-icon btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editCat@(cat.CATEGORY_ID)" title="Sửa">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-icon btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCat@(cat.CATEGORY_ID)" title="Xóa">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+
+                                                @* --- GỌI CHILD ACTION CHO PARTIAL --- *@
+                                                @Html.Action("Edit", "Category", new { id = cat.CATEGORY_ID })
+
+                                                <div class="modal" id="deleteCat@(cat.CATEGORY_ID)" tabindex="-1">
+                                                    <div class="modal-dialog modal-sm">
+                                                        <form method="POST" action="@Url.Action("Delete")" class="modal-content bg-white shadow">
+                                                            @Html.AntiForgeryToken()
+                                                            <input type="hidden" name="id" value="@cat.CATEGORY_ID" />
+                                                            <div class="modal-header py-2 border-bottom">
+                                                                <h6 class="modal-title">Xác nhận xóa</h6>
+                                                            </div>
+                                                            <div class="modal-body text-start">
+                                                                Xóa <b>@cat.CATEGORY_NAME</b>?<br />
+                                                                <small class="text-danger">Hành động này không thể hoàn tác.</small>
+                                                            </div>
+                                                            <div class="modal-footer py-1 border-top">
+                                                                <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Hủy</button>
+                                                                <button type="submit" class="btn btn-sm btn-danger">Xóa ngay</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Danh mục con</span>
+                    <a href="@Url.Action("Index")" class="btn btn-sm btn-light py-0 ms-auto" style="font-size:12px;">Xem tất cả</a>
+                </div>
+
+                <div class="card-body p-0">
+                    @using (Html.BeginForm("Index", "Category", FormMethod.Post, new { @class = "p-2 border-bottom" }))
+                    {
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="child_search" class="form-control" placeholder="Tìm kiếm con...">
+                            <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">ID</th>
+                                    <th>Tên</th>
+                                    <th>Thuộc cha</th>
+                                    <th class="text-end pe-3" width="100">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.ChildCategories == null || Model.ChildCategories.Count == 0)
+                                {
+                                    <tr><td colspan="4" class="text-center text-muted py-3">Không có dữ liệu</td></tr>
+                                }
+                                else
+                                {
+                                    foreach (var cat in Model.ChildCategories)
+                                    {
+                                        <tr>
+                                            <td class="ps-3">@cat.CATEGORY_ID</td>
+                                            <td class="fw-bold">@cat.CATEGORY_NAME</td>
+                                            <td>
+                                                @if (cat.CATEGORIES2 != null)
+                                                {
+                                                    <a href="@Url.Action("Index", new { parent_id = cat.PARENT_ID })" class="text-decoration-none">
+                                                        @cat.CATEGORIES2.CATEGORY_NAME
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td class="text-end pe-3">
+                                                <button class="btn btn-icon btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editCatChild@(cat.CATEGORY_ID)">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-icon btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCatChild@(cat.CATEGORY_ID)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+
+                                                @* --- GỌI CHILD ACTION CHO PARTIAL --- *@
+                                                @Html.Action("Edit", "Category", new { id = cat.CATEGORY_ID })
+
+                                                <div class="modal" id="deleteCatChild@(cat.CATEGORY_ID)" tabindex="-1">
+                                                    <div class="modal-dialog modal-sm">
+                                                        <form method="POST" action="@Url.Action("Delete")" class="modal-content bg-white shadow">
+                                                            @Html.AntiForgeryToken()
+                                                            <input type="hidden" name="id" value="@cat.CATEGORY_ID" />
+                                                            <div class="modal-header py-2 border-bottom">
+                                                                <h6 class="modal-title">Xác nhận xóa</h6>
+                                                            </div>
+                                                            <div class="modal-body text-start">
+                                                                Xóa <b>@cat.CATEGORY_NAME</b>?<br />
+                                                            </div>
+                                                            <div class="modal-footer py-1 border-top">
+                                                                <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Hủy</button>
+                                                                <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

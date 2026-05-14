@@ -1,0 +1,54 @@
+@using malefashion.Models
+@model OrdersViewModel
+
+@{
+    ViewBag.Title = "Sửa đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var o = Model.Order;
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Sửa đơn hàng #@o.ORDER_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Show","Order", new { id = o.ORDER_ID })">Quay lại chi tiết</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @ViewBag.Error <button type="button" class="btn-close small" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            @* Update post về action Update *@
+            <form method="POST" action="@Url.Action("Update","Order")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ORDER_ID" value="@o.ORDER_ID" />
+                <div class="mb-3">
+                    <label>Trạng thái (STATUS)</label>
+                    <select class="form-select form-select-sm" name="STATUS">
+                        <option value="Pending" @(o.STATUS == "Pending" ? "selected" : "")>Pending (Chờ xử lý)</option>
+                        <option value="Processing" @(o.STATUS == "Processing" ? "selected" : "")>Processing (Đang xử lý)</option>
+                        <option value="Shipped" @(o.STATUS == "Shipped" ? "selected" : "")>Shipped (Đang giao)</option>
+                        <option value="Completed" @(o.STATUS == "Completed" ? "selected" : "")>Completed (Hoàn tất)</option>
+                        <option value="Cancelled" @(o.STATUS == "Cancelled" ? "selected" : "")>Cancelled (Đã hủy)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Phương thức thanh toán</label>
+                    <input type="text" class="form-control form-control-sm" value="@o.PAYMENT_METHOD" disabled style="background-color:#e9ecef;" />
+                    <small class="text-muted">Không thể thay đổi phương thức thanh toán.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label>Ghi chú đơn hàng (ORDER_NOTES)</label>
+                    <textarea class="form-control form-control-sm" name="ORDER_NOTES" rows="3">@o.ORDER_NOTES</textarea>
+                </div>
+
+                <button class="btn btn-sm btn-dark">Lưu thay đổi</button>
+            </form>
+        </div>
+    </div>
+</div>

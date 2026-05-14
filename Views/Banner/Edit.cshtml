@@ -1,0 +1,93 @@
+@using malefashion.Models
+@model BANNERS
+@{
+    ViewBag.Title = "Sửa Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var categories = ViewBag.Categories as IEnumerable<CATEGORIES>;
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-3">
+        <h5 class="mb-0 me-auto">Sửa Banner #@Model.BANNER_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Banner")">Quay lại</a>
+    </div>
+
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["error"]</div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form method="POST" action="@Url.Action("Update","Banner")" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="BANNER_ID" value="@Model.BANNER_ID" />
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Tiêu đề (TITLE)</label>
+                        <input type="text" name="TITLE" class="form-control form-control-sm" value="@Model.TITLE" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phụ đề (SUBTITLE)</label>
+                        <input type="text" name="SUBTITLE" class="form-control form-control-sm" value="@Model.SUBTITLE" />
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Hình ảnh (IMAGE_URL)</label>
+                        <input type="file" name="IMAGE_URL" class="form-control form-control-sm" />
+                        @if (!string.IsNullOrEmpty(Model.IMAGE_URL))
+                        {
+                            <div class="small mt-1">Ảnh hiện tại:</div>
+                            <img src="@Model.IMAGE_URL" style="height:60px;border:1px solid #ddd;border-radius:4px;" />
+                            <small class="text-muted d-block mt-1">Để trống nếu không thay ảnh.</small>
+                        }
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Trạng thái</label>
+                        <select name="IS_ACTIVE" class="form-select form-select-sm">
+                            <option value="true" @((Model.IS_ACTIVE ?? false) ? "selected" : "")>Hiển thị</option>
+                            <option value="false" @(!(Model.IS_ACTIVE ?? false) ? "selected" : "")>Ẩn</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Link liên kết (LINK_URL)</label>
+                        <input type="text" name="LINK_URL" class="form-control form-control-sm" value="@Model.LINK_URL" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Danh mục (CATEGORY_ID)</label>
+                        <select name="CATEGORY_ID" class="form-select form-select-sm">
+                            <option value="">-- Không liên kết --</option>
+                            @if (categories != null)
+                            {
+                                foreach (var cat in categories)
+                                {
+                                    <option value="@cat.CATEGORY_ID" @(Model.CATEGORY_ID == cat.CATEGORY_ID ? "selected" : "")>[@cat.CATEGORY_ID] @cat.CATEGORY_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Vị trí (POSITION)</label>
+                        <select name="POSITION" class="form-select form-select-sm" required>
+                            <option value="promo_banner" @(Model.POSITION == "promo_banner" ? "selected" : "")>promo_banner</option>
+                            <option value="hero_slider" @(Model.POSITION == "hero_slider" ? "selected" : "")>hero_slider</option>
+                        </select>
+                        <small class="text-muted">Chọn vị trí hiển thị banner.</small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Thứ tự (DISPLAY_ORDER)</label>
+                        <input type="number" name="DISPLAY_ORDER" class="form-control form-control-sm" value="@(Model.DISPLAY_ORDER ?? 0)" />
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button class="btn btn-sm btn-primary">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

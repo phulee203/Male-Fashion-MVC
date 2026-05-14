@@ -1,0 +1,16 @@
+## Ignore Visual Studio temporary files, build results, and user-specific files
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.db
+*.log
+
+## Ignore Windows temporary files
+Thumbs.db
+Desktop.ini
+
+## Ignore temporary ASP.NET files
+App_Data/

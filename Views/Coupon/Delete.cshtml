@@ -1,0 +1,35 @@
+@using malefashion.Models
+@model COUPONS
+@{
+    ViewBag.Title = "Xóa mã giảm giá";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0 mt-2">
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h6 class="mb-0">Xác nhận xóa mã giảm giá</h6>
+        </div>
+        <div class="card-body">
+            <table class="table table-sm w-auto">
+                <tr><th>ID</th><td>@Model.COUPON_ID</td></tr>
+                <tr><th>Mã</th><td><code>@Model.COUPON_CODE</code></td></tr>
+                <tr><th>Loại giảm</th><td>@(Model.DISCOUNT_TYPE == "PERCENTAGE" ? "Percentage (%)" : "Fixed (₫)")</td></tr>
+                <tr><th>Giá trị</th><td>@(Model.DISCOUNT_TYPE == "PERCENTAGE" ? String.Format("{0:N0}%", Model.DISCOUNT_VALUE) : String.Format("{0:N0}", Model.DISCOUNT_VALUE))</td></tr>
+                <tr><th>Hết hạn</th><td>@(Model.EXPIRY_DATE.HasValue ? Model.EXPIRY_DATE.Value.ToString("dd/MM/yyyy HH:mm") : "")</td></tr>
+                <tr><th>Trạng thái</th><td>@(Model.IS_ACTIVE == true ? "Đang hoạt động" : "Ngừng")</td></tr>
+            </table>
+            <p class="text-danger mt-2">Bạn chắc chắn muốn xóa mã này? Hành động không thể hoàn tác.</p>
+
+            <form method="POST" action="@Url.Action("Destroy","Coupon", new { id = Model.COUPON_ID })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Coupon")">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

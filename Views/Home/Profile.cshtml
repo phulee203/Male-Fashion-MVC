@@ -1,0 +1,124 @@
+@model malefashion.Models.USERS
+@using malefashion.Models
+@{
+    ViewBag.Title = "Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    Func<string, string> md5 = s => System.BitConverter.ToString(
+        new System.Security.Cryptography.MD5CryptoServiceProvider()
+            .ComputeHash(System.Text.Encoding.UTF8.GetBytes(s ?? ""))
+    ).Replace("-", "").ToLower();
+
+    var gravatar = "https://www.gravatar.com/avatar/" +
+                   md5((Model.EMAIL ?? "").Trim().ToLower()) +
+                   "?s=120&d=mp";
+}
+
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Profile</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Action("Index","Home")">Home</a>
+                        <span>Profile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shop spad">
+    <div class="container">
+        <div class="row">
+            <!-- Left sidebar -->
+            <div class="col-lg-3">
+                <div class="shop__sidebar">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="user-info text-center mb-4">
+                                <img src="@gravatar"
+                                     class="rounded-circle mb-2"
+                                     style="width:80px;height:80px;" />
+                                <h5 class="font-weight-bold">
+                                    @(Model.FIRST_NAME) @(Model.LAST_NAME)
+                                </h5>
+                                <div class="text-muted small">@Model.EMAIL</div>
+                            </div>
+                            <div class="list-group list-group-flush">
+                                <a href="@Url.Action("Profile","Home")"
+                                   class="list-group-item list-group-item-action border-0 active"
+                                   style="background-color:#000;color:#fff;">
+                                    <i class="fa fa-user mr-2"></i> Profile
+                                </a>
+                                <a href="@Url.Action("HistoryOrder","Cart")"
+                                   class="list-group-item list-group-item-action border-0">
+                                    <i class="fa fa-history mr-2"></i> Order history
+                                </a>
+                                <a href="@Url.Action("ChangePassword","Home")"
+                                   class="list-group-item list-group-item-action border-0">
+                                    <i class="fa fa-key mr-2"></i> Change password
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main content -->
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h4 class="mb-4">Personal information</h4>
+
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success">@TempData["Success"]</div>
+                        }
+
+                        <dl class="row mb-0">
+                            <dt class="col-sm-3">Full name</dt>
+                            <dd class="col-sm-9">
+                                @(Model.FIRST_NAME) @(Model.LAST_NAME)
+                            </dd>
+
+                            <dt class="col-sm-3">Email</dt>
+                            <dd class="col-sm-9">@Model.EMAIL</dd>
+
+                            <dt class="col-sm-3">Phone number</dt>
+                            <dd class="col-sm-9">@Model.PHONE</dd>
+
+                            <dt class="col-sm-3">Address</dt>
+                            <dd class="col-sm-9">@Model.ADDRESS</dd>
+
+                            <dt class="col-sm-3">Status</dt>
+                            <dd class="col-sm-9">@Model.STATUS</dd>
+
+                            <dt class="col-sm-3">Role</dt>
+                            <dd class="col-sm-9">
+                                <span class="badge badge-info text-uppercase">
+                                    @Model.ROLE
+                                </span>
+                            </dd>
+                        </dl>
+
+                        <div class="mt-4">
+                            <a class="btn btn-outline-primary"
+                               href="@Url.Action("ChangePassword","Home")">
+                                Change password
+                            </a>
+                            @using (Html.BeginForm("Logout","Home", FormMethod.Post,
+                                   new { @class="d-inline-block ml-2"}))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-danger">Log out</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

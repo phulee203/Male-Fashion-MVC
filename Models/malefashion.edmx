@@ -1,0 +1,1459 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="malefashionModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BANNERS">
+          <Key>
+            <PropertyRef Name="BANNER_ID" />
+          </Key>
+          <Property Name="BANNER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TITLE" Type="nvarchar" MaxLength="255" />
+          <Property Name="SUBTITLE" Type="nvarchar" MaxLength="255" />
+          <Property Name="IMAGE_URL" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="LINK_URL" Type="varchar" MaxLength="255" />
+          <Property Name="CATEGORY_ID" Type="int" />
+          <Property Name="POSITION" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="int" />
+          <Property Name="IS_ACTIVE" Type="bit" />
+          <Property Name="CREATED_AT" Type="datetime" />
+          <Property Name="UPDATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BRANDS">
+          <Key>
+            <PropertyRef Name="BRAND_ID" />
+          </Key>
+          <Property Name="BRAND_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BRAND_NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CART">
+          <Key>
+            <PropertyRef Name="CART_ID" />
+          </Key>
+          <Property Name="CART_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" />
+          <Property Name="CREATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="CART_ITEMS">
+          <Key>
+            <PropertyRef Name="CART_ID" />
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="CART_ID" Type="int" Nullable="false" />
+          <Property Name="VARIANT_ID" Type="int" Nullable="false" />
+          <Property Name="QUANTITY" Type="int" Nullable="false" />
+          <Property Name="UNIT_PRICE" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="CATEGORIES">
+          <Key>
+            <PropertyRef Name="CATEGORY_ID" />
+          </Key>
+          <Property Name="CATEGORY_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CATEGORY_NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="PARENT_ID" Type="int" />
+        </EntityType>
+        <EntityType Name="COLORS">
+          <Key>
+            <PropertyRef Name="COLOR_ID" />
+          </Key>
+          <Property Name="COLOR_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="COLOR_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="COLOR_CODE" Type="varchar" MaxLength="7" />
+        </EntityType>
+        <EntityType Name="CONTACTS">
+          <Key>
+            <PropertyRef Name="CONTACT_ID" />
+          </Key>
+          <Property Name="CONTACT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" />
+          <Property Name="NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="EMAIL" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="MESSAGE" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="STATUS" Type="nvarchar" MaxLength="50" />
+          <Property Name="CREATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="COUPONS">
+          <Key>
+            <PropertyRef Name="COUPON_ID" />
+          </Key>
+          <Property Name="COUPON_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="COUPON_CODE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DISCOUNT_TYPE" Type="varchar" MaxLength="20" />
+          <Property Name="DISCOUNT_VALUE" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="EXPIRY_DATE" Type="datetime" />
+          <Property Name="IS_ACTIVE" Type="bit" />
+        </EntityType>
+        <EntityType Name="ORDER_ITEMS">
+          <Key>
+            <PropertyRef Name="ORDER_ID" />
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="ORDER_ID" Type="int" Nullable="false" />
+          <Property Name="VARIANT_ID" Type="int" Nullable="false" />
+          <Property Name="QUANTITY" Type="int" />
+          <Property Name="UNIT_PRICE" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="ORDERS">
+          <Key>
+            <PropertyRef Name="ORDER_ID" />
+          </Key>
+          <Property Name="ORDER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" />
+          <Property Name="COUPON_ID" Type="int" />
+          <Property Name="ORDER_DATE" Type="datetime" />
+          <Property Name="STATUS" Type="varchar" MaxLength="50" />
+          <Property Name="PAYMENT_METHOD" Type="varchar" MaxLength="100" />
+          <Property Name="SHIPPING_ADDRESS" Type="nvarchar" MaxLength="255" />
+          <Property Name="BILLING_NAME" Type="nvarchar" MaxLength="255" />
+          <Property Name="BILLING_PHONE" Type="varchar" MaxLength="20" />
+          <Property Name="BILLING_EMAIL" Type="varchar" MaxLength="255" />
+          <Property Name="ORDER_NOTES" Type="nvarchar(max)" />
+          <Property Name="DISCOUNT_AMOUNT" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="PRODUCT_IMAGES">
+          <Key>
+            <PropertyRef Name="IMAGE_ID" />
+          </Key>
+          <Property Name="IMAGE_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRODUCT_ID" Type="int" Nullable="false" />
+          <Property Name="IMAGE_URL" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="IS_THUMBNAIL" Type="bit" />
+        </EntityType>
+        <EntityType Name="PRODUCT_REVIEWS">
+          <Key>
+            <PropertyRef Name="REVIEW_ID" />
+          </Key>
+          <Property Name="REVIEW_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRODUCT_ID" Type="int" Nullable="false" />
+          <Property Name="USER_ID" Type="int" />
+          <Property Name="RATING" Type="int" Nullable="false" />
+          <Property Name="COMMENT" Type="nvarchar(max)" />
+          <Property Name="REVIEW_NAME" Type="nvarchar" MaxLength="255" />
+          <Property Name="REVIEW_EMAIL" Type="varchar" MaxLength="255" />
+          <Property Name="CREATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="PRODUCT_TAGS">
+          <Key>
+            <PropertyRef Name="PRODUCT_ID" />
+            <PropertyRef Name="TAG_ID" />
+          </Key>
+          <Property Name="PRODUCT_ID" Type="int" Nullable="false" />
+          <Property Name="TAG_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRODUCT_VARIANTS">
+          <Key>
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="VARIANT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRODUCT_ID" Type="int" Nullable="false" />
+          <Property Name="SIZE_ID" Type="int" />
+          <Property Name="COLOR_ID" Type="int" />
+          <Property Name="SKU" Type="varchar" MaxLength="100" />
+          <Property Name="PRICE" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="STOCK" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRODUCTS">
+          <Key>
+            <PropertyRef Name="PRODUCT_ID" />
+          </Key>
+          <Property Name="PRODUCT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRODUCT_NAME" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="CATEGORY_ID" Type="int" />
+          <Property Name="BRAND_ID" Type="int" />
+          <Property Name="SHORT_DESCRIPTION" Type="nvarchar" MaxLength="500" />
+          <Property Name="DESCRIPTION" Type="nvarchar(max)" />
+          <Property Name="RATING" Type="decimal" Precision="2" Scale="1" />
+          <Property Name="IS_NEW_ARRIVAL" Type="bit" />
+          <Property Name="IS_HOT_SALE" Type="bit" />
+          <Property Name="IS_BEST_SELLER" Type="bit" />
+          <Property Name="CREATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SIZES">
+          <Key>
+            <PropertyRef Name="SIZE_ID" />
+          </Key>
+          <Property Name="SIZE_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SIZE_NAME" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAGS">
+          <Key>
+            <PropertyRef Name="TAG_ID" />
+          </Key>
+          <Property Name="TAG_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TAG_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="USERS">
+          <Key>
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="USER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIRST_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="LAST_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="EMAIL" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="PHONE" Type="varchar" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="ADDRESS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ROLE" Type="varchar" MaxLength="50" />
+          <Property Name="STATUS" Type="varchar" MaxLength="50" />
+          <Property Name="CREATED_AT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="WISHLIST">
+          <Key>
+            <PropertyRef Name="WISHLIST_ID" />
+          </Key>
+          <Property Name="WISHLIST_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USER_ID" Type="int" Nullable="false" />
+          <Property Name="PRODUCT_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__BANNERS__CATEGOR__06CD04F7">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="BANNERS" Type="Self.BANNERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="BANNERS">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART__USER_ID__6D0D32F4">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART" Type="Self.CART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="CART">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART_ITEM__CART___6FE99F9F">
+          <End Role="CART" Type="Self.CART" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART_ITEMS" Type="Self.CART_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CART">
+              <PropertyRef Name="CART_ID" />
+            </Principal>
+            <Dependent Role="CART_ITEMS">
+              <PropertyRef Name="CART_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART_ITEM__VARIA__70DDC3D8">
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART_ITEMS" Type="Self.CART_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Principal>
+            <Dependent Role="CART_ITEMS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CATEGORIE__PAREN__38996AB5">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="CATEGORIES1" Type="Self.CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CATEGORIES1">
+              <PropertyRef Name="PARENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CONTACTS__USER_I__0C85DE4D">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDER_ITE__ORDER__7E37BEF6">
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ORDER_ITEMS" Type="Self.ORDER_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORDERS">
+              <PropertyRef Name="ORDER_ID" />
+            </Principal>
+            <Dependent Role="ORDER_ITEMS">
+              <PropertyRef Name="ORDER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDER_ITE__VARIA__7F2BE32F">
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="1" />
+          <End Role="ORDER_ITEMS" Type="Self.ORDER_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Principal>
+            <Dependent Role="ORDER_ITEMS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDERS__COUPON_I__7B5B524B">
+          <End Role="COUPONS" Type="Self.COUPONS" Multiplicity="0..1" />
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COUPONS">
+              <PropertyRef Name="COUPON_ID" />
+            </Principal>
+            <Dependent Role="ORDERS">
+              <PropertyRef Name="COUPON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDERS__USER_ID__7A672E12">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="ORDERS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_I__PRODU__5535A963">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_IMAGES" Type="Self.PRODUCT_IMAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_IMAGES">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_R__PRODU__628FA481">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_REVIEWS" Type="Self.PRODUCT_REVIEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_REVIEWS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_R__USER___6383C8BA">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="PRODUCT_REVIEWS" Type="Self.PRODUCT_REVIEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_REVIEWS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_T__PRODU__5812160E">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_TAGS" Type="Self.PRODUCT_TAGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_TAGS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_T__TAG_I__59063A47">
+          <End Role="TAGS" Type="Self.TAGS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_TAGS" Type="Self.PRODUCT_TAGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAGS">
+              <PropertyRef Name="TAG_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_TAGS">
+              <PropertyRef Name="TAG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__COLOR__5165187F">
+          <End Role="COLORS" Type="Self.COLORS" Multiplicity="0..1" />
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COLORS">
+              <PropertyRef Name="COLOR_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="COLOR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__PRODU__4F7CD00D">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__SIZE___5070F446">
+          <End Role="SIZES" Type="Self.SIZES" Multiplicity="0..1" />
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIZES">
+              <PropertyRef Name="SIZE_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="SIZE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCTS__BRAND___4AB81AF0">
+          <End Role="BRANDS" Type="Self.BRANDS" Multiplicity="0..1" />
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BRANDS">
+              <PropertyRef Name="BRAND_ID" />
+            </Principal>
+            <Dependent Role="PRODUCTS">
+              <PropertyRef Name="BRAND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCTS__CATEGO__49C3F6B7">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="PRODUCTS">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__WISHLIST__PRODUC__68487DD7">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WISHLIST" Type="Self.WISHLIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="WISHLIST">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__WISHLIST__USER_I__6754599E">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WISHLIST" Type="Self.WISHLIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="WISHLIST">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="malefashionModelStoreContainer">
+          <EntitySet Name="BANNERS" EntityType="Self.BANNERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BRANDS" EntityType="Self.BRANDS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CART" EntityType="Self.CART" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CART_ITEMS" EntityType="Self.CART_ITEMS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CATEGORIES" EntityType="Self.CATEGORIES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COLORS" EntityType="Self.COLORS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COUPONS" EntityType="Self.COUPONS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ORDER_ITEMS" EntityType="Self.ORDER_ITEMS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ORDERS" EntityType="Self.ORDERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCT_IMAGES" EntityType="Self.PRODUCT_IMAGES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCT_REVIEWS" EntityType="Self.PRODUCT_REVIEWS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCT_TAGS" EntityType="Self.PRODUCT_TAGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCT_VARIANTS" EntityType="Self.PRODUCT_VARIANTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PRODUCTS" EntityType="Self.PRODUCTS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SIZES" EntityType="Self.SIZES" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TAGS" EntityType="Self.TAGS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="USERS" EntityType="Self.USERS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WISHLIST" EntityType="Self.WISHLIST" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__BANNERS__CATEGOR__06CD04F7" Association="Self.FK__BANNERS__CATEGOR__06CD04F7">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="BANNERS" EntitySet="BANNERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART__USER_ID__6D0D32F4" Association="Self.FK__CART__USER_ID__6D0D32F4">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="CART" EntitySet="CART" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART_ITEM__CART___6FE99F9F" Association="Self.FK__CART_ITEM__CART___6FE99F9F">
+            <End Role="CART" EntitySet="CART" />
+            <End Role="CART_ITEMS" EntitySet="CART_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART_ITEM__VARIA__70DDC3D8" Association="Self.FK__CART_ITEM__VARIA__70DDC3D8">
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+            <End Role="CART_ITEMS" EntitySet="CART_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CATEGORIE__PAREN__38996AB5" Association="Self.FK__CATEGORIE__PAREN__38996AB5">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="CATEGORIES1" EntitySet="CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CONTACTS__USER_I__0C85DE4D" Association="Self.FK__CONTACTS__USER_I__0C85DE4D">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDER_ITE__ORDER__7E37BEF6" Association="Self.FK__ORDER_ITE__ORDER__7E37BEF6">
+            <End Role="ORDERS" EntitySet="ORDERS" />
+            <End Role="ORDER_ITEMS" EntitySet="ORDER_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDER_ITE__VARIA__7F2BE32F" Association="Self.FK__ORDER_ITE__VARIA__7F2BE32F">
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+            <End Role="ORDER_ITEMS" EntitySet="ORDER_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDERS__COUPON_I__7B5B524B" Association="Self.FK__ORDERS__COUPON_I__7B5B524B">
+            <End Role="COUPONS" EntitySet="COUPONS" />
+            <End Role="ORDERS" EntitySet="ORDERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDERS__USER_ID__7A672E12" Association="Self.FK__ORDERS__USER_ID__7A672E12">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ORDERS" EntitySet="ORDERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_I__PRODU__5535A963" Association="Self.FK__PRODUCT_I__PRODU__5535A963">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_IMAGES" EntitySet="PRODUCT_IMAGES" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_R__PRODU__628FA481" Association="Self.FK__PRODUCT_R__PRODU__628FA481">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_REVIEWS" EntitySet="PRODUCT_REVIEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_R__USER___6383C8BA" Association="Self.FK__PRODUCT_R__USER___6383C8BA">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="PRODUCT_REVIEWS" EntitySet="PRODUCT_REVIEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_T__PRODU__5812160E" Association="Self.FK__PRODUCT_T__PRODU__5812160E">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_TAGS" EntitySet="PRODUCT_TAGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_T__TAG_I__59063A47" Association="Self.FK__PRODUCT_T__TAG_I__59063A47">
+            <End Role="TAGS" EntitySet="TAGS" />
+            <End Role="PRODUCT_TAGS" EntitySet="PRODUCT_TAGS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__COLOR__5165187F" Association="Self.FK__PRODUCT_V__COLOR__5165187F">
+            <End Role="COLORS" EntitySet="COLORS" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__PRODU__4F7CD00D" Association="Self.FK__PRODUCT_V__PRODU__4F7CD00D">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__SIZE___5070F446" Association="Self.FK__PRODUCT_V__SIZE___5070F446">
+            <End Role="SIZES" EntitySet="SIZES" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCTS__BRAND___4AB81AF0" Association="Self.FK__PRODUCTS__BRAND___4AB81AF0">
+            <End Role="BRANDS" EntitySet="BRANDS" />
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCTS__CATEGO__49C3F6B7" Association="Self.FK__PRODUCTS__CATEGO__49C3F6B7">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__WISHLIST__PRODUC__68487DD7" Association="Self.FK__WISHLIST__PRODUC__68487DD7">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="WISHLIST" EntitySet="WISHLIST" />
+          </AssociationSet>
+          <AssociationSet Name="FK__WISHLIST__USER_I__6754599E" Association="Self.FK__WISHLIST__USER_I__6754599E">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="WISHLIST" EntitySet="WISHLIST" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="malefashionModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BANNERS">
+          <Key>
+            <PropertyRef Name="BANNER_ID" />
+          </Key>
+          <Property Name="BANNER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SUBTITLE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IMAGE_URL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LINK_URL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CATEGORY_ID" Type="Int32" />
+          <Property Name="POSITION" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="Int32" />
+          <Property Name="IS_ACTIVE" Type="Boolean" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <Property Name="UPDATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CATEGORIES" Relationship="Self.FK__BANNERS__CATEGOR__06CD04F7" FromRole="BANNERS" ToRole="CATEGORIES" />
+        </EntityType>
+        <EntityType Name="BRANDS">
+          <Key>
+            <PropertyRef Name="BRAND_ID" />
+          </Key>
+          <Property Name="BRAND_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BRAND_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__PRODUCTS__BRAND___4AB81AF0" FromRole="BRANDS" ToRole="PRODUCTS" />
+        </EntityType>
+        <EntityType Name="CART">
+          <Key>
+            <PropertyRef Name="CART_ID" />
+          </Key>
+          <Property Name="CART_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK__CART__USER_ID__6D0D32F4" FromRole="CART" ToRole="USERS" />
+          <NavigationProperty Name="CART_ITEMS" Relationship="Self.FK__CART_ITEM__CART___6FE99F9F" FromRole="CART" ToRole="CART_ITEMS" />
+        </EntityType>
+        <EntityType Name="CART_ITEMS">
+          <Key>
+            <PropertyRef Name="CART_ID" />
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="CART_ID" Type="Int32" Nullable="false" />
+          <Property Name="VARIANT_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUANTITY" Type="Int32" Nullable="false" />
+          <Property Name="UNIT_PRICE" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="CART" Relationship="Self.FK__CART_ITEM__CART___6FE99F9F" FromRole="CART_ITEMS" ToRole="CART" />
+          <NavigationProperty Name="PRODUCT_VARIANTS" Relationship="Self.FK__CART_ITEM__VARIA__70DDC3D8" FromRole="CART_ITEMS" ToRole="PRODUCT_VARIANTS" />
+        </EntityType>
+        <EntityType Name="CATEGORIES">
+          <Key>
+            <PropertyRef Name="CATEGORY_ID" />
+          </Key>
+          <Property Name="CATEGORY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PARENT_ID" Type="Int32" />
+          <NavigationProperty Name="BANNERS" Relationship="Self.FK__BANNERS__CATEGOR__06CD04F7" FromRole="CATEGORIES" ToRole="BANNERS" />
+          <NavigationProperty Name="CATEGORIES1" Relationship="Self.FK__CATEGORIE__PAREN__38996AB5" FromRole="CATEGORIES" ToRole="CATEGORIES1" />
+          <NavigationProperty Name="CATEGORIES2" Relationship="Self.FK__CATEGORIE__PAREN__38996AB5" FromRole="CATEGORIES1" ToRole="CATEGORIES" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__PRODUCTS__CATEGO__49C3F6B7" FromRole="CATEGORIES" ToRole="PRODUCTS" />
+        </EntityType>
+        <EntityType Name="COLORS">
+          <Key>
+            <PropertyRef Name="COLOR_ID" />
+          </Key>
+          <Property Name="COLOR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COLOR_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="COLOR_CODE" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PRODUCT_VARIANTS" Relationship="Self.FK__PRODUCT_V__COLOR__5165187F" FromRole="COLORS" ToRole="PRODUCT_VARIANTS" />
+        </EntityType>
+        <EntityType Name="CONTACTS">
+          <Key>
+            <PropertyRef Name="CONTACT_ID" />
+          </Key>
+          <Property Name="CONTACT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" />
+          <Property Name="NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MESSAGE" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK__CONTACTS__USER_I__0C85DE4D" FromRole="CONTACTS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="COUPONS">
+          <Key>
+            <PropertyRef Name="COUPON_ID" />
+          </Key>
+          <Property Name="COUPON_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COUPON_CODE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DISCOUNT_TYPE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DISCOUNT_VALUE" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="EXPIRY_DATE" Type="DateTime" Precision="3" />
+          <Property Name="IS_ACTIVE" Type="Boolean" />
+          <NavigationProperty Name="ORDERS" Relationship="Self.FK__ORDERS__COUPON_I__7B5B524B" FromRole="COUPONS" ToRole="ORDERS" />
+        </EntityType>
+        <EntityType Name="ORDER_ITEMS">
+          <Key>
+            <PropertyRef Name="ORDER_ID" />
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="ORDER_ID" Type="Int32" Nullable="false" />
+          <Property Name="VARIANT_ID" Type="Int32" Nullable="false" />
+          <Property Name="QUANTITY" Type="Int32" />
+          <Property Name="UNIT_PRICE" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="ORDERS" Relationship="Self.FK__ORDER_ITE__ORDER__7E37BEF6" FromRole="ORDER_ITEMS" ToRole="ORDERS" />
+          <NavigationProperty Name="PRODUCT_VARIANTS" Relationship="Self.FK__ORDER_ITE__VARIA__7F2BE32F" FromRole="ORDER_ITEMS" ToRole="PRODUCT_VARIANTS" />
+        </EntityType>
+        <EntityType Name="ORDERS">
+          <Key>
+            <PropertyRef Name="ORDER_ID" />
+          </Key>
+          <Property Name="ORDER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" />
+          <Property Name="COUPON_ID" Type="Int32" />
+          <Property Name="ORDER_DATE" Type="DateTime" Precision="3" />
+          <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SHIPPING_ADDRESS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BILLING_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BILLING_PHONE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BILLING_EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ORDER_NOTES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DISCOUNT_AMOUNT" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="COUPONS" Relationship="Self.FK__ORDERS__COUPON_I__7B5B524B" FromRole="ORDERS" ToRole="COUPONS" />
+          <NavigationProperty Name="ORDER_ITEMS" Relationship="Self.FK__ORDER_ITE__ORDER__7E37BEF6" FromRole="ORDERS" ToRole="ORDER_ITEMS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK__ORDERS__USER_ID__7A672E12" FromRole="ORDERS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="PRODUCT_IMAGES">
+          <Key>
+            <PropertyRef Name="IMAGE_ID" />
+          </Key>
+          <Property Name="IMAGE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRODUCT_ID" Type="Int32" Nullable="false" />
+          <Property Name="IMAGE_URL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IS_THUMBNAIL" Type="Boolean" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__PRODUCT_I__PRODU__5535A963" FromRole="PRODUCT_IMAGES" ToRole="PRODUCTS" />
+        </EntityType>
+        <EntityType Name="PRODUCT_REVIEWS">
+          <Key>
+            <PropertyRef Name="REVIEW_ID" />
+          </Key>
+          <Property Name="REVIEW_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRODUCT_ID" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="Int32" />
+          <Property Name="RATING" Type="Int32" Nullable="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="REVIEW_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="REVIEW_EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__PRODUCT_R__PRODU__628FA481" FromRole="PRODUCT_REVIEWS" ToRole="PRODUCTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK__PRODUCT_R__USER___6383C8BA" FromRole="PRODUCT_REVIEWS" ToRole="USERS" />
+        </EntityType>
+        <EntityType Name="PRODUCT_VARIANTS">
+          <Key>
+            <PropertyRef Name="VARIANT_ID" />
+          </Key>
+          <Property Name="VARIANT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRODUCT_ID" Type="Int32" Nullable="false" />
+          <Property Name="SIZE_ID" Type="Int32" />
+          <Property Name="COLOR_ID" Type="Int32" />
+          <Property Name="SKU" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PRICE" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="STOCK" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CART_ITEMS" Relationship="Self.FK__CART_ITEM__VARIA__70DDC3D8" FromRole="PRODUCT_VARIANTS" ToRole="CART_ITEMS" />
+          <NavigationProperty Name="COLORS" Relationship="Self.FK__PRODUCT_V__COLOR__5165187F" FromRole="PRODUCT_VARIANTS" ToRole="COLORS" />
+          <NavigationProperty Name="ORDER_ITEMS" Relationship="Self.FK__ORDER_ITE__VARIA__7F2BE32F" FromRole="PRODUCT_VARIANTS" ToRole="ORDER_ITEMS" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__PRODUCT_V__PRODU__4F7CD00D" FromRole="PRODUCT_VARIANTS" ToRole="PRODUCTS" />
+          <NavigationProperty Name="SIZES" Relationship="Self.FK__PRODUCT_V__SIZE___5070F446" FromRole="PRODUCT_VARIANTS" ToRole="SIZES" />
+        </EntityType>
+        <EntityType Name="PRODUCTS">
+          <Key>
+            <PropertyRef Name="PRODUCT_ID" />
+          </Key>
+          <Property Name="PRODUCT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRODUCT_NAME" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CATEGORY_ID" Type="Int32" />
+          <Property Name="BRAND_ID" Type="Int32" />
+          <Property Name="SHORT_DESCRIPTION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RATING" Type="Decimal" Precision="2" Scale="1" />
+          <Property Name="IS_NEW_ARRIVAL" Type="Boolean" />
+          <Property Name="IS_HOT_SALE" Type="Boolean" />
+          <Property Name="IS_BEST_SELLER" Type="Boolean" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="BRANDS" Relationship="Self.FK__PRODUCTS__BRAND___4AB81AF0" FromRole="PRODUCTS" ToRole="BRANDS" />
+          <NavigationProperty Name="CATEGORIES" Relationship="Self.FK__PRODUCTS__CATEGO__49C3F6B7" FromRole="PRODUCTS" ToRole="CATEGORIES" />
+          <NavigationProperty Name="PRODUCT_IMAGES" Relationship="Self.FK__PRODUCT_I__PRODU__5535A963" FromRole="PRODUCTS" ToRole="PRODUCT_IMAGES" />
+          <NavigationProperty Name="PRODUCT_REVIEWS" Relationship="Self.FK__PRODUCT_R__PRODU__628FA481" FromRole="PRODUCTS" ToRole="PRODUCT_REVIEWS" />
+          <NavigationProperty Name="PRODUCT_VARIANTS" Relationship="Self.FK__PRODUCT_V__PRODU__4F7CD00D" FromRole="PRODUCTS" ToRole="PRODUCT_VARIANTS" />
+          <NavigationProperty Name="WISHLIST" Relationship="Self.FK__WISHLIST__PRODUC__68487DD7" FromRole="PRODUCTS" ToRole="WISHLIST" />
+          <NavigationProperty Name="TAGS" Relationship="Self.PRODUCT_TAGS" FromRole="PRODUCTS" ToRole="TAGS" />
+        </EntityType>
+        <EntityType Name="SIZES">
+          <Key>
+            <PropertyRef Name="SIZE_ID" />
+          </Key>
+          <Property Name="SIZE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SIZE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="PRODUCT_VARIANTS" Relationship="Self.FK__PRODUCT_V__SIZE___5070F446" FromRole="SIZES" ToRole="PRODUCT_VARIANTS" />
+        </EntityType>
+        <EntityType Name="TAGS">
+          <Key>
+            <PropertyRef Name="TAG_ID" />
+          </Key>
+          <Property Name="TAG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TAG_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.PRODUCT_TAGS" FromRole="TAGS" ToRole="PRODUCTS" />
+        </EntityType>
+        <EntityType Name="USERS">
+          <Key>
+            <PropertyRef Name="USER_ID" />
+          </Key>
+          <Property Name="USER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LAST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EMAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PHONE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PASSWORD" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ADDRESS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ROLE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CREATED_AT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CART" Relationship="Self.FK__CART__USER_ID__6D0D32F4" FromRole="USERS" ToRole="CART" />
+          <NavigationProperty Name="CONTACTS" Relationship="Self.FK__CONTACTS__USER_I__0C85DE4D" FromRole="USERS" ToRole="CONTACTS" />
+          <NavigationProperty Name="ORDERS" Relationship="Self.FK__ORDERS__USER_ID__7A672E12" FromRole="USERS" ToRole="ORDERS" />
+          <NavigationProperty Name="PRODUCT_REVIEWS" Relationship="Self.FK__PRODUCT_R__USER___6383C8BA" FromRole="USERS" ToRole="PRODUCT_REVIEWS" />
+          <NavigationProperty Name="WISHLIST" Relationship="Self.FK__WISHLIST__USER_I__6754599E" FromRole="USERS" ToRole="WISHLIST" />
+        </EntityType>
+        <EntityType Name="WISHLIST">
+          <Key>
+            <PropertyRef Name="WISHLIST_ID" />
+          </Key>
+          <Property Name="WISHLIST_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRODUCT_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PRODUCTS" Relationship="Self.FK__WISHLIST__PRODUC__68487DD7" FromRole="WISHLIST" ToRole="PRODUCTS" />
+          <NavigationProperty Name="USERS" Relationship="Self.FK__WISHLIST__USER_I__6754599E" FromRole="WISHLIST" ToRole="USERS" />
+        </EntityType>
+        <Association Name="FK__BANNERS__CATEGOR__06CD04F7">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="BANNERS" Type="Self.BANNERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="BANNERS">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCTS__BRAND___4AB81AF0">
+          <End Role="BRANDS" Type="Self.BRANDS" Multiplicity="0..1" />
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BRANDS">
+              <PropertyRef Name="BRAND_ID" />
+            </Principal>
+            <Dependent Role="PRODUCTS">
+              <PropertyRef Name="BRAND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART__USER_ID__6D0D32F4">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART" Type="Self.CART" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="CART">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART_ITEM__CART___6FE99F9F">
+          <End Role="CART" Type="Self.CART" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART_ITEMS" Type="Self.CART_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CART">
+              <PropertyRef Name="CART_ID" />
+            </Principal>
+            <Dependent Role="CART_ITEMS">
+              <PropertyRef Name="CART_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CART_ITEM__VARIA__70DDC3D8">
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CART_ITEMS" Type="Self.CART_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Principal>
+            <Dependent Role="CART_ITEMS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CATEGORIE__PAREN__38996AB5">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="CATEGORIES1" Type="Self.CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CATEGORIES1">
+              <PropertyRef Name="PARENT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCTS__CATEGO__49C3F6B7">
+          <End Role="CATEGORIES" Type="Self.CATEGORIES" Multiplicity="0..1" />
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CATEGORIES">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="PRODUCTS">
+              <PropertyRef Name="CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__COLOR__5165187F">
+          <End Role="COLORS" Type="Self.COLORS" Multiplicity="0..1" />
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COLORS">
+              <PropertyRef Name="COLOR_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="COLOR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CONTACTS__USER_I__0C85DE4D">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="Self.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDERS__COUPON_I__7B5B524B">
+          <End Role="COUPONS" Type="Self.COUPONS" Multiplicity="0..1" />
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COUPONS">
+              <PropertyRef Name="COUPON_ID" />
+            </Principal>
+            <Dependent Role="ORDERS">
+              <PropertyRef Name="COUPON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDER_ITE__ORDER__7E37BEF6">
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ORDER_ITEMS" Type="Self.ORDER_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORDERS">
+              <PropertyRef Name="ORDER_ID" />
+            </Principal>
+            <Dependent Role="ORDER_ITEMS">
+              <PropertyRef Name="ORDER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDER_ITE__VARIA__7F2BE32F">
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="1" />
+          <End Role="ORDER_ITEMS" Type="Self.ORDER_ITEMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Principal>
+            <Dependent Role="ORDER_ITEMS">
+              <PropertyRef Name="VARIANT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ORDERS__USER_ID__7A672E12">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="ORDERS" Type="Self.ORDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="ORDERS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_I__PRODU__5535A963">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_IMAGES" Type="Self.PRODUCT_IMAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_IMAGES">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_R__PRODU__628FA481">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_REVIEWS" Type="Self.PRODUCT_REVIEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_REVIEWS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_R__USER___6383C8BA">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="0..1" />
+          <End Role="PRODUCT_REVIEWS" Type="Self.PRODUCT_REVIEWS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_REVIEWS">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__PRODU__4F7CD00D">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PRODUCT_V__SIZE___5070F446">
+          <End Role="SIZES" Type="Self.SIZES" Multiplicity="0..1" />
+          <End Role="PRODUCT_VARIANTS" Type="Self.PRODUCT_VARIANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIZES">
+              <PropertyRef Name="SIZE_ID" />
+            </Principal>
+            <Dependent Role="PRODUCT_VARIANTS">
+              <PropertyRef Name="SIZE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__WISHLIST__PRODUC__68487DD7">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WISHLIST" Type="Self.WISHLIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRODUCTS">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Principal>
+            <Dependent Role="WISHLIST">
+              <PropertyRef Name="PRODUCT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__WISHLIST__USER_I__6754599E">
+          <End Role="USERS" Type="Self.USERS" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WISHLIST" Type="Self.WISHLIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="USERS">
+              <PropertyRef Name="USER_ID" />
+            </Principal>
+            <Dependent Role="WISHLIST">
+              <PropertyRef Name="USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRODUCT_TAGS">
+          <End Role="PRODUCTS" Type="Self.PRODUCTS" Multiplicity="*" />
+          <End Role="TAGS" Type="Self.TAGS" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="malefashionEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BANNERS" EntityType="Self.BANNERS" />
+          <EntitySet Name="BRANDS" EntityType="Self.BRANDS" />
+          <EntitySet Name="CART" EntityType="Self.CART" />
+          <EntitySet Name="CART_ITEMS" EntityType="Self.CART_ITEMS" />
+          <EntitySet Name="CATEGORIES" EntityType="Self.CATEGORIES" />
+          <EntitySet Name="COLORS" EntityType="Self.COLORS" />
+          <EntitySet Name="CONTACTS" EntityType="Self.CONTACTS" />
+          <EntitySet Name="COUPONS" EntityType="Self.COUPONS" />
+          <EntitySet Name="ORDER_ITEMS" EntityType="Self.ORDER_ITEMS" />
+          <EntitySet Name="ORDERS" EntityType="Self.ORDERS" />
+          <EntitySet Name="PRODUCT_IMAGES" EntityType="Self.PRODUCT_IMAGES" />
+          <EntitySet Name="PRODUCT_REVIEWS" EntityType="Self.PRODUCT_REVIEWS" />
+          <EntitySet Name="PRODUCT_VARIANTS" EntityType="Self.PRODUCT_VARIANTS" />
+          <EntitySet Name="PRODUCTS" EntityType="Self.PRODUCTS" />
+          <EntitySet Name="SIZES" EntityType="Self.SIZES" />
+          <EntitySet Name="TAGS" EntityType="Self.TAGS" />
+          <EntitySet Name="USERS" EntityType="Self.USERS" />
+          <EntitySet Name="WISHLIST" EntityType="Self.WISHLIST" />
+          <AssociationSet Name="FK__BANNERS__CATEGOR__06CD04F7" Association="Self.FK__BANNERS__CATEGOR__06CD04F7">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="BANNERS" EntitySet="BANNERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCTS__BRAND___4AB81AF0" Association="Self.FK__PRODUCTS__BRAND___4AB81AF0">
+            <End Role="BRANDS" EntitySet="BRANDS" />
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART__USER_ID__6D0D32F4" Association="Self.FK__CART__USER_ID__6D0D32F4">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="CART" EntitySet="CART" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART_ITEM__CART___6FE99F9F" Association="Self.FK__CART_ITEM__CART___6FE99F9F">
+            <End Role="CART" EntitySet="CART" />
+            <End Role="CART_ITEMS" EntitySet="CART_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CART_ITEM__VARIA__70DDC3D8" Association="Self.FK__CART_ITEM__VARIA__70DDC3D8">
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+            <End Role="CART_ITEMS" EntitySet="CART_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CATEGORIE__PAREN__38996AB5" Association="Self.FK__CATEGORIE__PAREN__38996AB5">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="CATEGORIES1" EntitySet="CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCTS__CATEGO__49C3F6B7" Association="Self.FK__PRODUCTS__CATEGO__49C3F6B7">
+            <End Role="CATEGORIES" EntitySet="CATEGORIES" />
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__COLOR__5165187F" Association="Self.FK__PRODUCT_V__COLOR__5165187F">
+            <End Role="COLORS" EntitySet="COLORS" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CONTACTS__USER_I__0C85DE4D" Association="Self.FK__CONTACTS__USER_I__0C85DE4D">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDERS__COUPON_I__7B5B524B" Association="Self.FK__ORDERS__COUPON_I__7B5B524B">
+            <End Role="COUPONS" EntitySet="COUPONS" />
+            <End Role="ORDERS" EntitySet="ORDERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDER_ITE__ORDER__7E37BEF6" Association="Self.FK__ORDER_ITE__ORDER__7E37BEF6">
+            <End Role="ORDERS" EntitySet="ORDERS" />
+            <End Role="ORDER_ITEMS" EntitySet="ORDER_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDER_ITE__VARIA__7F2BE32F" Association="Self.FK__ORDER_ITE__VARIA__7F2BE32F">
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+            <End Role="ORDER_ITEMS" EntitySet="ORDER_ITEMS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ORDERS__USER_ID__7A672E12" Association="Self.FK__ORDERS__USER_ID__7A672E12">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="ORDERS" EntitySet="ORDERS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_I__PRODU__5535A963" Association="Self.FK__PRODUCT_I__PRODU__5535A963">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_IMAGES" EntitySet="PRODUCT_IMAGES" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_R__PRODU__628FA481" Association="Self.FK__PRODUCT_R__PRODU__628FA481">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_REVIEWS" EntitySet="PRODUCT_REVIEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_R__USER___6383C8BA" Association="Self.FK__PRODUCT_R__USER___6383C8BA">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="PRODUCT_REVIEWS" EntitySet="PRODUCT_REVIEWS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__PRODU__4F7CD00D" Association="Self.FK__PRODUCT_V__PRODU__4F7CD00D">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PRODUCT_V__SIZE___5070F446" Association="Self.FK__PRODUCT_V__SIZE___5070F446">
+            <End Role="SIZES" EntitySet="SIZES" />
+            <End Role="PRODUCT_VARIANTS" EntitySet="PRODUCT_VARIANTS" />
+          </AssociationSet>
+          <AssociationSet Name="FK__WISHLIST__PRODUC__68487DD7" Association="Self.FK__WISHLIST__PRODUC__68487DD7">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="WISHLIST" EntitySet="WISHLIST" />
+          </AssociationSet>
+          <AssociationSet Name="FK__WISHLIST__USER_I__6754599E" Association="Self.FK__WISHLIST__USER_I__6754599E">
+            <End Role="USERS" EntitySet="USERS" />
+            <End Role="WISHLIST" EntitySet="WISHLIST" />
+          </AssociationSet>
+          <AssociationSet Name="PRODUCT_TAGS" Association="Self.PRODUCT_TAGS">
+            <End Role="PRODUCTS" EntitySet="PRODUCTS" />
+            <End Role="TAGS" EntitySet="TAGS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="malefashionModelStoreContainer" CdmEntityContainer="malefashionEntities">
+          <EntitySetMapping Name="BANNERS">
+            <EntityTypeMapping TypeName="malefashionModel.BANNERS">
+              <MappingFragment StoreEntitySet="BANNERS">
+                <ScalarProperty Name="BANNER_ID" ColumnName="BANNER_ID" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="SUBTITLE" ColumnName="SUBTITLE" />
+                <ScalarProperty Name="IMAGE_URL" ColumnName="IMAGE_URL" />
+                <ScalarProperty Name="LINK_URL" ColumnName="LINK_URL" />
+                <ScalarProperty Name="CATEGORY_ID" ColumnName="CATEGORY_ID" />
+                <ScalarProperty Name="POSITION" ColumnName="POSITION" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="IS_ACTIVE" ColumnName="IS_ACTIVE" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+                <ScalarProperty Name="UPDATED_AT" ColumnName="UPDATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BRANDS">
+            <EntityTypeMapping TypeName="malefashionModel.BRANDS">
+              <MappingFragment StoreEntitySet="BRANDS">
+                <ScalarProperty Name="BRAND_ID" ColumnName="BRAND_ID" />
+                <ScalarProperty Name="BRAND_NAME" ColumnName="BRAND_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CART">
+            <EntityTypeMapping TypeName="malefashionModel.CART">
+              <MappingFragment StoreEntitySet="CART">
+                <ScalarProperty Name="CART_ID" ColumnName="CART_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CART_ITEMS">
+            <EntityTypeMapping TypeName="malefashionModel.CART_ITEMS">
+              <MappingFragment StoreEntitySet="CART_ITEMS">
+                <ScalarProperty Name="CART_ID" ColumnName="CART_ID" />
+                <ScalarProperty Name="VARIANT_ID" ColumnName="VARIANT_ID" />
+                <ScalarProperty Name="QUANTITY" ColumnName="QUANTITY" />
+                <ScalarProperty Name="UNIT_PRICE" ColumnName="UNIT_PRICE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CATEGORIES">
+            <EntityTypeMapping TypeName="malefashionModel.CATEGORIES">
+              <MappingFragment StoreEntitySet="CATEGORIES">
+                <ScalarProperty Name="CATEGORY_ID" ColumnName="CATEGORY_ID" />
+                <ScalarProperty Name="CATEGORY_NAME" ColumnName="CATEGORY_NAME" />
+                <ScalarProperty Name="PARENT_ID" ColumnName="PARENT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COLORS">
+            <EntityTypeMapping TypeName="malefashionModel.COLORS">
+              <MappingFragment StoreEntitySet="COLORS">
+                <ScalarProperty Name="COLOR_ID" ColumnName="COLOR_ID" />
+                <ScalarProperty Name="COLOR_NAME" ColumnName="COLOR_NAME" />
+                <ScalarProperty Name="COLOR_CODE" ColumnName="COLOR_CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACTS">
+            <EntityTypeMapping TypeName="malefashionModel.CONTACTS">
+              <MappingFragment StoreEntitySet="CONTACTS">
+                <ScalarProperty Name="CONTACT_ID" ColumnName="CONTACT_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="MESSAGE" ColumnName="MESSAGE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COUPONS">
+            <EntityTypeMapping TypeName="malefashionModel.COUPONS">
+              <MappingFragment StoreEntitySet="COUPONS">
+                <ScalarProperty Name="COUPON_ID" ColumnName="COUPON_ID" />
+                <ScalarProperty Name="COUPON_CODE" ColumnName="COUPON_CODE" />
+                <ScalarProperty Name="DISCOUNT_TYPE" ColumnName="DISCOUNT_TYPE" />
+                <ScalarProperty Name="DISCOUNT_VALUE" ColumnName="DISCOUNT_VALUE" />
+                <ScalarProperty Name="EXPIRY_DATE" ColumnName="EXPIRY_DATE" />
+                <ScalarProperty Name="IS_ACTIVE" ColumnName="IS_ACTIVE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORDER_ITEMS">
+            <EntityTypeMapping TypeName="malefashionModel.ORDER_ITEMS">
+              <MappingFragment StoreEntitySet="ORDER_ITEMS">
+                <ScalarProperty Name="ORDER_ID" ColumnName="ORDER_ID" />
+                <ScalarProperty Name="VARIANT_ID" ColumnName="VARIANT_ID" />
+                <ScalarProperty Name="QUANTITY" ColumnName="QUANTITY" />
+                <ScalarProperty Name="UNIT_PRICE" ColumnName="UNIT_PRICE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORDERS">
+            <EntityTypeMapping TypeName="malefashionModel.ORDERS">
+              <MappingFragment StoreEntitySet="ORDERS">
+                <ScalarProperty Name="ORDER_ID" ColumnName="ORDER_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="COUPON_ID" ColumnName="COUPON_ID" />
+                <ScalarProperty Name="ORDER_DATE" ColumnName="ORDER_DATE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="SHIPPING_ADDRESS" ColumnName="SHIPPING_ADDRESS" />
+                <ScalarProperty Name="BILLING_NAME" ColumnName="BILLING_NAME" />
+                <ScalarProperty Name="BILLING_PHONE" ColumnName="BILLING_PHONE" />
+                <ScalarProperty Name="BILLING_EMAIL" ColumnName="BILLING_EMAIL" />
+                <ScalarProperty Name="ORDER_NOTES" ColumnName="ORDER_NOTES" />
+                <ScalarProperty Name="DISCOUNT_AMOUNT" ColumnName="DISCOUNT_AMOUNT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRODUCT_IMAGES">
+            <EntityTypeMapping TypeName="malefashionModel.PRODUCT_IMAGES">
+              <MappingFragment StoreEntitySet="PRODUCT_IMAGES">
+                <ScalarProperty Name="IMAGE_ID" ColumnName="IMAGE_ID" />
+                <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+                <ScalarProperty Name="IMAGE_URL" ColumnName="IMAGE_URL" />
+                <ScalarProperty Name="IS_THUMBNAIL" ColumnName="IS_THUMBNAIL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRODUCT_REVIEWS">
+            <EntityTypeMapping TypeName="malefashionModel.PRODUCT_REVIEWS">
+              <MappingFragment StoreEntitySet="PRODUCT_REVIEWS">
+                <ScalarProperty Name="REVIEW_ID" ColumnName="REVIEW_ID" />
+                <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="RATING" ColumnName="RATING" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="REVIEW_NAME" ColumnName="REVIEW_NAME" />
+                <ScalarProperty Name="REVIEW_EMAIL" ColumnName="REVIEW_EMAIL" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRODUCT_VARIANTS">
+            <EntityTypeMapping TypeName="malefashionModel.PRODUCT_VARIANTS">
+              <MappingFragment StoreEntitySet="PRODUCT_VARIANTS">
+                <ScalarProperty Name="VARIANT_ID" ColumnName="VARIANT_ID" />
+                <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+                <ScalarProperty Name="SIZE_ID" ColumnName="SIZE_ID" />
+                <ScalarProperty Name="COLOR_ID" ColumnName="COLOR_ID" />
+                <ScalarProperty Name="SKU" ColumnName="SKU" />
+                <ScalarProperty Name="PRICE" ColumnName="PRICE" />
+                <ScalarProperty Name="STOCK" ColumnName="STOCK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRODUCTS">
+            <EntityTypeMapping TypeName="malefashionModel.PRODUCTS">
+              <MappingFragment StoreEntitySet="PRODUCTS">
+                <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+                <ScalarProperty Name="PRODUCT_NAME" ColumnName="PRODUCT_NAME" />
+                <ScalarProperty Name="CATEGORY_ID" ColumnName="CATEGORY_ID" />
+                <ScalarProperty Name="BRAND_ID" ColumnName="BRAND_ID" />
+                <ScalarProperty Name="SHORT_DESCRIPTION" ColumnName="SHORT_DESCRIPTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="RATING" ColumnName="RATING" />
+                <ScalarProperty Name="IS_NEW_ARRIVAL" ColumnName="IS_NEW_ARRIVAL" />
+                <ScalarProperty Name="IS_HOT_SALE" ColumnName="IS_HOT_SALE" />
+                <ScalarProperty Name="IS_BEST_SELLER" ColumnName="IS_BEST_SELLER" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SIZES">
+            <EntityTypeMapping TypeName="malefashionModel.SIZES">
+              <MappingFragment StoreEntitySet="SIZES">
+                <ScalarProperty Name="SIZE_ID" ColumnName="SIZE_ID" />
+                <ScalarProperty Name="SIZE_NAME" ColumnName="SIZE_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAGS">
+            <EntityTypeMapping TypeName="malefashionModel.TAGS">
+              <MappingFragment StoreEntitySet="TAGS">
+                <ScalarProperty Name="TAG_ID" ColumnName="TAG_ID" />
+                <ScalarProperty Name="TAG_NAME" ColumnName="TAG_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USERS">
+            <EntityTypeMapping TypeName="malefashionModel.USERS">
+              <MappingFragment StoreEntitySet="USERS">
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="ROLE" ColumnName="ROLE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WISHLIST">
+            <EntityTypeMapping TypeName="malefashionModel.WISHLIST">
+              <MappingFragment StoreEntitySet="WISHLIST">
+                <ScalarProperty Name="WISHLIST_ID" ColumnName="WISHLIST_ID" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="PRODUCT_TAGS" TypeName="malefashionModel.PRODUCT_TAGS" StoreEntitySet="PRODUCT_TAGS">
+            <EndProperty Name="PRODUCTS">
+              <ScalarProperty Name="PRODUCT_ID" ColumnName="PRODUCT_ID" />
+            </EndProperty>
+            <EndProperty Name="TAGS">
+              <ScalarProperty Name="TAG_ID" ColumnName="TAG_ID" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

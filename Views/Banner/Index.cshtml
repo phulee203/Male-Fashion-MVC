@@ -1,0 +1,100 @@
+@using malefashion.Models
+@model IEnumerable<BANNERS>
+@{
+    ViewBag.Title = "Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var categories = ViewBag.Categories as IEnumerable<CATEGORIES>;
+}
+<div id="pane-banners" class="container-fluid p-0 mt-2">
+    <h4 class="mb-4 fw-bold">Quản lý Banners</h4>
+
+    @if (TempData["success"] != null)
+    {
+        <div class="alert alert-success">@TempData["success"]</div>
+    }
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["error"]</div>
+    }
+
+    <div class="d-flex align-items-center sticky-top bg-white pt-2 pb-2 border-bottom" style="z-index:10;">
+        <a class="btn btn-dark" href="@Url.Action("Create","Banner")"><i class="fa fa-plus"></i> Thêm Banner</a>
+    </div>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Hình ảnh</th>
+                    <th>Thông tin</th>
+                    <th>Vị trí / Thứ tự</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted">Không có dữ liệu</td></tr>
+                }
+                else
+                {
+                    foreach (var b in Model)
+                    {
+                        <tr>
+                            <td>@b.BANNER_ID</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(b.IMAGE_URL))
+                                {
+                                    <img src="@b.IMAGE_URL" alt="Banner" style="height:60px;width:auto;object-fit:cover;border-radius:4px;border:1px solid #ddd;" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Chưa có ảnh</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-bold">@b.TITLE</div>
+                                @if (!string.IsNullOrEmpty(b.SUBTITLE))
+                                {
+                                    <div class="small text-muted">@b.SUBTITLE</div>
+                                }
+                                @if (!string.IsNullOrEmpty(b.LINK_URL))
+                                {
+                                    <div class="small text-primary"><i class="fa fa-link"></i> @b.LINK_URL</div>
+                                }
+                                @if (b.CATEGORY_ID.HasValue)
+                                {
+                                    var cat = categories?.FirstOrDefault(c => c.CATEGORY_ID == b.CATEGORY_ID);
+                                    if (cat != null)
+                                    {
+                                        <div class="small text-info"><i class="fa fa-folder"></i> @cat.CATEGORY_NAME</div>
+                                    }
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@b.POSITION</span>
+                                <div class="small mt-1">Order: <strong>@(b.DISPLAY_ORDER ?? 0)</strong></div>
+                            </td>
+                            <td>
+                                @if (b.IS_ACTIVE == true)
+                                {
+                                    <span class="badge bg-success">Hiển thị</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Ẩn</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit","Banner", new { id = b.BANNER_ID })">Sửa</a>
+                                <a class="btn btn-sm btn-outline-danger" href="@Url.Action("Delete","Banner", new { id = b.BANNER_ID })">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

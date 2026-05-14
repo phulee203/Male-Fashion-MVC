@@ -1,0 +1,86 @@
+@using malefashion.Models
+@{
+    ViewBag.Title = "Thêm Banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var categories = ViewBag.Categories as IEnumerable<CATEGORIES>;
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-3">
+        <h5 class="mb-0 me-auto">Thêm Banner</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Banner")">Quay lại</a>
+    </div>
+
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["error"]</div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form method="POST" action="@Url.Action("Store","Banner")" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Tiêu đề (TITLE)</label>
+                        <input type="text" name="TITLE" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phụ đề (SUBTITLE)</label>
+                        <input type="text" name="SUBTITLE" class="form-control form-control-sm" />
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Hình ảnh (IMAGE_URL)</label>
+                        <input type="file" name="IMAGE_URL" class="form-control form-control-sm" />
+                        <small class="text-muted">Chọn file ảnh để upload.</small>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Trạng thái</label>
+                        <select name="IS_ACTIVE" class="form-select form-select-sm">
+                            <option value="true">Hiển thị</option>
+                            <option value="false">Ẩn</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Link liên kết (LINK_URL)</label>
+                        <input type="text" name="LINK_URL" class="form-control form-control-sm" placeholder="/shop?category=men" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Danh mục (CATEGORY_ID)</label>
+                        <select name="CATEGORY_ID" class="form-select form-select-sm">
+                            <option value="">-- Không liên kết --</option>
+                            @if (categories != null)
+                            {
+                                foreach (var cat in categories)
+                                {
+                                    <option value="@cat.CATEGORY_ID">[@cat.CATEGORY_ID] @cat.CATEGORY_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Vị trí (POSITION)</label>
+                        <select name="POSITION" class="form-select form-select-sm" required>
+                            <option value="promo_banner">promo_banner</option>
+                            <option value="hero_slider">hero_slider</option>
+                        </select>
+                        <small class="text-muted">Chọn vị trí hiển thị banner.</small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Thứ tự (DISPLAY_ORDER)</label>
+                        <input type="number" name="DISPLAY_ORDER" class="form-control form-control-sm" value="0" />
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button class="btn btn-sm btn-dark">Lưu mới</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,219 @@
+@model malefashion.Models.SidebarView
+@{
+    var brands = Model.Brands;
+    var tags = Model.Tags;
+    var sizes = Model.Sizes;
+    var colors = Model.Colors;
+    var priceRanges = Model.PriceRanges;
+    var categories = Model.Categories;
+    int? currentCategoryId = Model.CategoryId;
+
+    int pageSize = Model.PageSize;
+    string sort = Model.Sort ?? "price_asc";
+    decimal? min = Model.Min;
+    decimal? max = Model.Max;
+    int? brandId = Model.BrandId;
+    int? tagId = Model.TagId;
+    int? currentSizeId = Model.SizeId;
+    int? currentColorId = Model.ColorId;
+    string q = Model.Q;
+}
+<style>
+    .shop__sidebar__categories .nice-scroll {
+        max-height: 280px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .shop__sidebar__categories .subcats {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin-left: 15px;
+        padding-left: 10px;
+        border-left: 1px solid #eee;
+        margin-bottom: 10px;
+    }
+
+    .shop__sidebar__categories .subcats > li {
+        line-height: 24px;
+        font-size: 13px;
+    }
+</style>
+
+<div class="shop__sidebar">
+    <div class="shop__sidebar__search">
+        @using (Html.BeginForm("Index", "Shop", FormMethod.Get))
+        {
+            <input type="text" name="q" value="@(Model.Q ?? "")" placeholder="Search...">
+            <button type="submit"><span class="icon_search"></span></button>
+        }
+    </div>
+    <div class="shop__sidebar__accordion">
+        <div class="accordion" id="accordionExample">
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseOne">Categories</a>
+                </div>
+                <div id="collapseOne" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__categories">
+                            <ul class="nice-scroll">
+                                <!-- All -->
+                                <li class="@(currentCategoryId == null ? "active" : "")">
+                                    <a href="@Url.Action("Index","Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = (int?)null })">
+                                        All
+                                    </a>
+                                </li>
+
+                                @foreach (var cat in categories)
+                                {
+                                    var isActive = currentCategoryId == cat.CATEGORY_ID;
+                                    var children = (cat.CATEGORIES1 ?? new HashSet<malefashion.Models.CATEGORIES>()).OrderBy(c => c.CATEGORY_NAME).ToList();
+                                    var count = cat.PRODUCTS?.Count ?? 0;
+                                    <li class="@(isActive ? "active" : "")">
+                                        <a href="@Url.Action("Index","Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = cat.CATEGORY_ID })">
+                                            @cat.CATEGORY_NAME 
+                                        </a>
+
+                                        @if (children.Any())
+                                        {
+                                            <ul class="subcats">
+                                                @foreach (var sub in children)
+                                                {
+                                                    var subActive = currentCategoryId == sub.CATEGORY_ID;
+                                                    var subCount = sub.PRODUCTS?.Count ?? 0;
+                                                    <li class="@(subActive ? "active" : "")">
+                                                        <a href="@Url.Action("Index","Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = sub.CATEGORY_ID })">
+                                                            @sub.CATEGORY_NAME (@subCount)
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseBrand">Branding</a>
+                </div>
+                <div id="collapseBrand" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__brand">
+                            <ul>
+                                @foreach (var b in brands)
+                                {
+                                    var count = b.PRODUCTS?.Count ?? 0;
+                                    <li>
+                                        <a href="@Url.Action("Index", "Shop", new { page = 1, pageSize, sort, min, max, brandId = b.BRAND_ID, tagId, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = currentCategoryId })">
+                                            @b.BRAND_NAME (@count)
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapsePrice">Filter Price</a>
+                </div>
+                <div id="collapsePrice" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__price">
+                            <ul>
+                                @foreach (var r in priceRanges)
+                                {
+                                    <li>
+                                        <a href="@Url.Action("Index", "Shop", new { page = 1, pageSize, sort, min = r.Item2, max = r.Item3, brandId, tagId, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = currentCategoryId })">
+                                            @r.Item1
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseSize">Size</a>
+                </div>
+                <div id="collapseSize" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__size">
+                            @foreach (var s in sizes)
+                            {
+                                var id = "size-" + s.SIZE_ID;
+                                var isActiveSize = currentSizeId == s.SIZE_ID;
+                                <label for="@id"
+                                       role="button"
+                                       class="@(isActiveSize ? "active" : "")"
+                                       onclick="location.href='@Url.Action("Index","Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId, sizeId = s.SIZE_ID, colorId = currentColorId, q, categoryId = currentCategoryId })'">
+                                    @s.SIZE_NAME
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseColor">Colors</a>
+                </div>
+                <div id="collapseColor" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__color">
+                            @{
+                                var idx = 0;
+                            }
+                            @foreach (var c in colors)
+                            {
+                                idx++;
+                                var id = "color-" + c.COLOR_ID;
+                                var isActiveColor = currentColorId == c.COLOR_ID;
+                                var styleClass = idx == 2 ? "black" : (idx == 3 ? "grey" : "");
+                                <label class="c-1 @(isActiveColor ? "active" : "") @(styleClass)"
+                                       for="@id"
+                                       title="@c.COLOR_NAME"
+                                       style="background:@(string.IsNullOrEmpty(c.COLOR_CODE) ? "" : c.COLOR_CODE);"
+                                       role="button"
+                                       onclick="location.href='@Url.Action("Index","Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId, sizeId = currentSizeId, colorId = c.COLOR_ID, q, categoryId = currentCategoryId })'">
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseTags">Tags</a>
+                </div>
+                <div id="collapseTags" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__tags">
+                            @foreach (var t in tags)
+                            {
+                                <a href="@Url.Action("Index", "Shop", new { page = 1, pageSize, sort, min, max, brandId, tagId = t.TAG_ID, sizeId = currentSizeId, colorId = currentColorId, q, categoryId = currentCategoryId })">
+                                    @t.TAG_NAME
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+@using malefashion.Models
+@model BANNERS
+@{
+    ViewBag.Title = "Xóa banner";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h6 class="mb-0">Xác nhận xóa Banner</h6>
+        </div>
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                @if (!string.IsNullOrEmpty(Model.IMAGE_URL))
+                {
+                    <img src="@Model.IMAGE_URL" alt="Banner" style="height:80px;width:auto;object-fit:cover;border-radius:4px;border:1px solid #ddd;" />
+                }
+                <div>
+                    <div><strong>ID:</strong> @Model.BANNER_ID</div>
+                    <div><strong>Tiêu đề:</strong> @Model.TITLE</div>
+                    @if (!string.IsNullOrEmpty(Model.SUBTITLE))
+                    {
+                        <div class="small text-muted"><strong>Phụ đề:</strong> @Model.SUBTITLE</div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.LINK_URL))
+                    {
+                        <div class="small text-primary"><i class="fa fa-link"></i> @Model.LINK_URL</div>
+                    }
+                    <div><strong>Vị trí:</strong> @Model.POSITION</div>
+                    <div><strong>Thứ tự hiển thị:</strong> @(Model.DISPLAY_ORDER ?? 0)</div>
+                    <div><strong>Trạng thái:</strong> @(Model.IS_ACTIVE == true ? "Hiển thị" : "Ẩn")</div>
+                </div>
+            </div>
+            <hr />
+            <p class="text-danger">Bạn chắc chắn muốn xóa banner này? Hành động không thể hoàn tác.</p>
+            <form method="POST" action="@Url.Action("Destroy","Banner", new { id = Model.BANNER_ID })">
+                @Html.AntiForgeryToken()
+                <button class="btn btn-danger btn-sm">Xóa</button>
+                <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Banner")">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

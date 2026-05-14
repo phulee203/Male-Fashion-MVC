@@ -1,0 +1,53 @@
+﻿@using malefashion.Models
+@model CategoryViewModel
+
+@{
+    var isChild = Model?.Category?.PARENT_ID != null;
+    var modalId = "editCat" + (isChild ? "Child" : "") + (Model?.Category?.CATEGORY_ID ?? 0);
+    var modalTitle = isChild ? "Sửa danh mục con" : "Sửa danh mục cha";
+}
+
+<div class="modal" id="@modalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" action="@Url.Action("Update", "Category")" class="modal-content shadow">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="CATEGORY_ID" value="@(Model?.Category?.CATEGORY_ID ?? 0)" />
+
+            <div class="modal-header bg-dark text-white py-2">
+                <h6 class="modal-title">@modalTitle</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Tên danh mục</label>
+                    <input type="text" name="CATEGORY_NAME" class="form-control" value="@Model.Category.CATEGORY_NAME" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Danh mục cha</label>
+                    <select name="PARENT_ID" class="form-select">
+                        <option value="0">-- Không (Là gốc) --</option>
+                        @if (Model?.ParentCategories != null)
+                        {
+                            foreach (var p in Model.ParentCategories)
+                            {
+                                var isCurrent = Model.Category != null && p.CATEGORY_ID == Model.Category.CATEGORY_ID;
+                                var isSelected = Model.Category != null && Model.Category.PARENT_ID == p.CATEGORY_ID;
+
+                                <option value="@p.CATEGORY_ID" @(isSelected ? "selected" : "") @(isCurrent ? "disabled" : "")>
+                                    @p.CATEGORY_NAME @(isCurrent ? "(Danh mục hiện tại)" : "")
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer py-1">
+                <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn btn-sm btn-primary">Cập nhật</button>
+            </div>
+        </form>
+    </div>
+</div>

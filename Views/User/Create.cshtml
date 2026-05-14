@@ -1,0 +1,90 @@
+﻿@model malefashion.Models.USERS
+@{
+    ViewBag.Title = "Thêm nhân viên mới";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="mb-0 fw-bold">Thêm nhân viên mới</h4>
+                <a href="@Url.Action("Staff")" class="btn btn-light border">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    @if (ViewBag.Error != null)
+                    {<div class="alert alert-danger">@ViewBag.Error</div>}
+                    @if (ViewBag.Success != null)
+                    {<div class="alert alert-success">@ViewBag.Success</div>}
+
+                    <form action="@Url.Action("Create")" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ (First Name) <span class="text-danger">*</span></label>
+                                <input type="text" name="FIRST_NAME" class="form-control" required placeholder="Ví dụ: Nguyễn Văn">
+                                @Html.ValidationMessage("FIRST_NAME", "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tên (Last Name) <span class="text-danger">*</span></label>
+                                <input type="text" name="LAST_NAME" class="form-control" required placeholder="Ví dụ: A">
+                                @Html.ValidationMessage("LAST_NAME", "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="EMAIL" class="form-control" required placeholder="email@example.com">
+                                @Html.ValidationMessage("EMAIL", "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại</label>
+                                <input type="text" name="PHONE" class="form-control" placeholder="Nhập số điện thoại">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Địa chỉ</label>
+                            <input type="text" name="ADDRESS" class="form-control" placeholder="Nhập địa chỉ liên hệ">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Vai trò (Role)</label>
+                                <select name="ROLE" class="form-select">
+                                    <option value="staff">Nhân viên (Staff)</option>
+                                    <option value="admin">Quản trị viên (Admin)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Trạng thái</label>
+                                <select name="STATUS" class="form-select">
+                                    <option value="active" selected>Hoạt động (Active)</option>
+                                    <option value="inactive">Đã khóa (Inactive)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small mb-4">
+                            <i class="fas fa-info-circle me-1"></i>
+                            <strong>Lưu ý:</strong> Khi tạo mới, mật khẩu sẽ được đặt mặc định là <code>123456</code>.
+                        </div>
+
+                        <div class="text-end">
+                            <a href="@Url.Action("Staff")" class="btn btn-light me-2">Hủy bỏ</a>
+                            <button type="submit" class="btn btn-dark px-4">
+                                <i class="fas fa-save me-1"></i> Lưu lại
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

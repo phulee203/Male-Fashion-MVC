@@ -1,0 +1,74 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center mb-3">
+        <h5 class="mb-0 me-auto">Thêm sản phẩm</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Product")">Quay lại danh sách</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            @* Action trỏ về Store *@
+            <form method="POST" action="@Url.Action("Store", "Product")">
+                @Html.AntiForgeryToken()
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Tên sản phẩm</label>
+                        <input name="PRODUCT_NAME" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold">Danh mục</label>
+                        <select name="CATEGORY_ID" class="form-select form-select-sm">
+                            <option value="0">-- Chưa chọn --</option>
+                            @if (Model.Categories != null)
+                            {
+                                foreach (var c in Model.Categories)
+                                {
+                                    <option value="@c.CATEGORY_ID">@c.CATEGORY_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold">Thương hiệu</label>
+                        <select name="BRAND_ID" class="form-select form-select-sm">
+                            <option value="0">-- Chưa chọn --</option>
+                            @if (Model.Brands != null)
+                            {
+                                foreach (var b in Model.Brands)
+                                {
+                                    <option value="@b.BRAND_ID">@b.BRAND_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Mô tả ngắn</label>
+                        <input name="SHORT_DESCRIPTION" class="form-control form-control-sm" maxlength="500" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Mô tả chi tiết</label>
+                        <textarea name="DESCRIPTION" class="form-control form-control-sm" rows="4"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Cài đặt hiển thị</label>
+                        <div class="d-flex flex-wrap gap-3 mt-1">
+                            <label class="small"><input type="checkbox" name="IS_NEW_ARRIVAL" value="true" /> New Arrival</label>
+                            <label class="small"><input type="checkbox" name="IS_HOT_SALE" value="true" /> Hot Sale</label>
+                            <label class="small"><input type="checkbox" name="IS_BEST_SELLER" value="true" /> Best Seller</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-sm btn-dark">Lưu mới</button>
+                    <a class="btn btn-sm btn-light border" href="@Url.Action("Index", "Product")">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

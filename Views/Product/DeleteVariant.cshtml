@@ -1,0 +1,36 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Xóa biến thể";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var p = Model.Product;
+    var v = Model.SelectedVariant; // Lấy từ Model
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h6 class="mb-0">Xóa biến thể sản phẩm</h6>
+        </div>
+        <div class="card-body">
+            <div class="mb-2 small text-muted">Sản phẩm: [@p.PRODUCT_ID] @p.PRODUCT_NAME</div>
+            <table class="table table-sm w-auto">
+                <tr><th>Variant ID</th><td>@v.VARIANT_ID</td></tr>
+                <tr><th>SKU</th><td>@v.SKU</td></tr>
+                <tr><th>Size</th><td>@(v.SIZES != null ? v.SIZES.SIZE_NAME : "N/A")</td></tr>
+                <tr><th>Màu</th><td>@(v.COLORS != null ? v.COLORS.COLOR_NAME : "N/A")</td></tr>
+                <tr><th>Giá</th><td>@String.Format("{0:N0}", v.PRICE)</td></tr>
+                <tr><th>Tồn kho</th><td>@v.STOCK</td></tr>
+            </table>
+            <hr />
+            <p class="text-danger">Bạn chắc chắn muốn xóa biến thể này? Hành động không thể hoàn tác.</p>
+            <form method="POST" action="@Url.Action("DeleteVariant", "Product")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@v.VARIANT_ID" />
+                <input type="hidden" name="product_id" value="@p.PRODUCT_ID" />
+                <button class="btn btn-danger btn-sm">Xóa biến thể</button>
+                <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Variants","Product", new { id = p.PRODUCT_ID })">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

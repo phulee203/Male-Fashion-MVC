@@ -1,0 +1,97 @@
+﻿@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Quản lý Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <h4 class="mb-4 fw-bold">Quản lý Sản phẩm</h4>
+
+    @* --- PHẦN THÔNG BÁO --- *@
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-2">
+            @ViewBag.Success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-2">
+            @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form action="@Url.Action("Index", "Product")" method="GET">
+        <div class="d-flex flex-wrap align-items-center sticky-top bg-white pt-2 pb-2 border-bottom" style="z-index:10;">
+            <a class="btn btn-dark" href="@Url.Action("CreateProduct", "Product")">
+                <i class="fa fa-plus"></i> Thêm sản phẩm
+            </a>
+            <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                <input class="form-control form-control-sm w-auto" name="search" value="@Model.Search" placeholder="Tìm tên sản phẩm..." />
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Thương hiệu</th>
+                    <th>Flags</th>
+                    <th>Ngày tạo</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Products == null || !Model.Products.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-3">Không có dữ liệu</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td>@p.PRODUCT_ID</td>
+                            <td>
+                                <b>@p.PRODUCT_NAME</b>
+                                @if (!string.IsNullOrEmpty(p.SHORT_DESCRIPTION))
+                                {
+                                    <div class="text-muted small text-truncate" style="max-width: 200px;">@p.SHORT_DESCRIPTION</div>
+                                }
+                            </td>
+                            <td>@(p.CATEGORIES != null ? p.CATEGORIES.CATEGORY_NAME : "---")</td>
+                            <td>@(p.BRANDS != null ? p.BRANDS.BRAND_NAME : "---")</td>
+                            <td>
+                                @if (p.IS_NEW_ARRIVAL == true)
+                                {<span class="badge bg-info text-dark">New</span>}
+                                @if (p.IS_HOT_SALE == true)
+                                {<span class="badge bg-danger">Hot</span>}
+                                @if (p.IS_BEST_SELLER == true)
+                                {<span class="badge bg-warning text-dark">Best</span>}
+                            </td>
+                            <td>@(p.CREATED_AT.HasValue ? p.CREATED_AT.Value.ToString("dd/MM/yyyy") : "")</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="@Url.Action("EditProduct", "Product", new { id = p.PRODUCT_ID })">Sửa</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Variants", "Product", new { id = p.PRODUCT_ID })">Biến thể</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Images", "Product", new { id = p.PRODUCT_ID })">Ảnh</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Tags", "Product", new { id = p.PRODUCT_ID })">Tags</a>
+                                <a class="btn btn-sm btn-outline-danger" href="@Url.Action("DeleteProduct", "Product", new { id = p.PRODUCT_ID })">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

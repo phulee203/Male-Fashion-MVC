@@ -1,0 +1,130 @@
+@using malefashion.Models
+@model OrdersViewModel
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var o = Model.Order;
+    var items = Model.OrderItems;
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Chi tiết đơn hàng #@o.ORDER_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Order")">Quay lại</a>
+        <a class="btn btn-primary btn-sm ms-2" href="@Url.Action("Edit","Order", new { id = o.ORDER_ID })">Sửa</a>
+    </div>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @ViewBag.Success <button type="button" class="btn-close small" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6>Thông tin khách</h6>
+                    <div>Khách: <strong>@(o.BILLING_NAME ?? "Guest")</strong></div>
+                    <div>Email: @o.BILLING_EMAIL</div>
+                    <div>SĐT: @o.BILLING_PHONE</div>
+                    <div>Thanh toán: @o.PAYMENT_METHOD</div>
+                    <div>Địa chỉ: @o.SHIPPING_ADDRESS</div>
+                    <div>Ghi chú: @(string.IsNullOrEmpty(o.ORDER_NOTES) ? "Không có" : o.ORDER_NOTES)</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6>Thông tin đơn</h6>
+                    <div>Ngày đặt: @(o.ORDER_DATE.HasValue ? o.ORDER_DATE.Value.ToString("dd/MM/yyyy HH:mm") : "")</div>
+                    <div>Trạng thái: <span class="badge bg-secondary">@o.STATUS</span></div>
+                    <div>Coupon: @(o.COUPONS != null && !string.IsNullOrEmpty(o.COUPONS.COUPON_CODE) ? o.COUPONS.COUPON_CODE : "---")</div>
+                    <div>Giảm giá: @String.Format("{0:N0}", o.DISCOUNT_AMOUNT ?? 0)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+            <h6>Sản phẩm trong đơn</h6>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th class="text-center" width="80">Ảnh</th>
+                            <th>Sản phẩm / Biến thể</th>
+                            <th class="text-center">SL</th>
+                            <th class="text-end">Đơn giá</th>
+                            <th class="text-end">Tổng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (items == null || !items.Any())
+                        {
+                            <tr><td colspan="6" class="text-center text-muted">Không có sản phẩm</td></tr>
+                        }
+                        else
+                        {
+                            decimal subtotal = 0;
+                            foreach (var it in items)
+                            {
+                                var qty = it.QUANTITY ?? 0;
+                                var price = it.UNIT_PRICE ?? 0;
+                                var total = qty * price;
+                                subtotal += total;
+
+                                var variant = it.PRODUCT_VARIANTS;
+                                var product = variant?.PRODUCTS;
+                                var img = product?.PRODUCT_IMAGES
+                                    .FirstOrDefault(pi => pi.IS_THUMBNAIL == true)
+                                    ?? product?.PRODUCT_IMAGES.FirstOrDefault();
+
+                                <tr>
+                                    <td>@it.VARIANT_ID</td>
+                                    <td class="text-center">
+                                        <img src="@Url.Content(img != null ? img.IMAGE_URL : "~/images/no-image.png")"
+                                             class="img-thumbnail"
+                                             style="width:60px;height:60px;object-fit:cover;" />
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <strong>@(product?.PRODUCT_NAME ?? ("Variant #" + it.VARIANT_ID))</strong>
+                                        </div>
+                                        <small class="text-muted">
+                                            <span>
+                                                Size: @(variant?.SIZES?.SIZE_NAME ?? "N/A"),
+                                                Color: @(variant?.COLORS?.COLOR_NAME ?? "N/A")
+                                            </span>
+                                        </small>
+                                    </td>
+                                    <td class="text-center">@qty</td>
+                                    <td class="text-end">@String.Format("{0:N0}", price)</td>
+                                    <td class="text-end fw-bold">@String.Format("{0:N0}", total)</td>
+                                </tr>
+                            }
+                            <tr>
+                                <th colspan="5" class="text-end">Tạm tính</th>
+                                <th class="text-end">@String.Format("{0:N0}", subtotal)</th>
+                            </tr>
+                            <tr>
+                                <th colspan="5" class="text-end">
+                                    Giảm giá @(o.COUPONS != null && !string.IsNullOrEmpty(o.COUPONS.COUPON_CODE) ? "(" + o.COUPONS.COUPON_CODE + ")" : "")
+                                </th>
+                                <th class="text-end">-@String.Format("{0:N0}", o.DISCOUNT_AMOUNT ?? 0)</th>
+                            </tr>
+                            <tr>
+                                <th colspan="5" class="text-end">Thành tiền</th>
+                                <th class="text-end text-danger h6">@String.Format("{0:N0}", subtotal - (o.DISCOUNT_AMOUNT ?? 0))</th>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

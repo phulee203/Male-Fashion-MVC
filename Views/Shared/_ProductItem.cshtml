@@ -1,0 +1,109 @@
+@model malefashion.Models.ProductItemView
+
+@{
+    var classes = new List<string> { "col-lg-3", "col-md-6", "col-sm-6", "mix" };
+    if (Model.IsNewArrival) { classes.Add("new-arrivals"); }
+    if (Model.IsHotSale) { classes.Add("hot-sales"); }
+    if (Model.IsBestSeller) { classes.Add("best-sellers"); }
+
+    var heartIcon = Model.IsInWishlist
+        ? Url.Content("~/dist/img/icon/heart-red.png")
+        : Url.Content("~/dist/img/icon/heart.png");
+}
+
+<div class="@string.Join(" ", classes)">
+    <div class="product__item @(Model.IsHotSale ? "sale" : "")">
+        <div class="product__item__pic set-bg" data-setbg="@Model.ImageUrl">
+            @if (Model.IsNewArrival) { <span class="label">New</span> }
+            @if (Model.IsHotSale) { <span class="label">Sale</span> }
+            <ul class="product__hover">
+                <li>
+                    <a href="javascript:void(0);"
+                       class="wishlist-toggle @(Model.IsInWishlist ? "active" : "")"
+                       data-product-id="@Model.ProductId">
+                        <img src="@heartIcon" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Details", "Shop", new { id = Model.ProductId })">
+                        <img src="@(Url.Content("~/dist/img/icon/search.png"))" alt="">
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="product__item__text">
+            <h6>@(Model.Name ?? "Unnamed product")</h6>
+
+            @* SỬA LẠI NÚT ADD TO CART *@
+            <a href="javascript:void(0);"
+               class="add-cart-btn"
+               data-variant-id="@Model.VariantId">
+                + Add To Cart
+            </a>
+
+            <div class="rating">
+                @for (int i = 0; i < 5; i++)
+                {
+                    if (i < Model.Rating)
+                    {
+                        <i class="fa fa-star"></i>
+                    }
+                    else
+                    {
+                        <i class="fa fa-star-o"></i>
+                    }
+                }
+            </div>
+            <h5>₫@((Model.Price / 1000).ToString("N0"))k</h5>
+            <div class="product__color__select">
+                @foreach (var code in (Model.Colors ?? new List<string>()))
+                {
+                    <span class="product-color-dot" style="background-color:@code"></span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        // Tránh bind nhiều lần nếu partial được render lặp
+        if (window._productItemAddToCartBound) return;
+        window._productItemAddToCartBound = true;
+
+        var addToCartUrl = '@Url.Action("AddToCart", "Cart")';
+
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.add-cart-btn');
+            if (!btn) return;
+
+            e.preventDefault();
+
+            var variantId = btn.getAttribute('data-variant-id');
+            if (!variantId || variantId === '0') {
+                alert('Không xác định được phiên bản sản phẩm.');
+                return;
+            }
+
+            fetch(addToCartUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                },
+                body: 'VARIANT_ID=' + encodeURIComponent(variantId) + '&QUANTITY=1'
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (!data || !data.success) {
+                        alert((data && data.message) || 'Thêm vào giỏ hàng thất bại.');
+                        return;
+                    }
+                    alert('Đã thêm vào giỏ hàng (' + data.totalItems + ' sản phẩm trong giỏ).');
+                })
+                .catch(function (err) {
+                    console.error(err);
+                    alert('Có lỗi xảy ra, vui lòng thử lại.');
+                });
+        });
+    })();
+</script>

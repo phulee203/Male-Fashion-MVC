@@ -1,0 +1,131 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Biến thể";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var p = Model.Product;
+    var edit = Model.SelectedVariant; // Biến thể đang được chọn để sửa (nếu có)
+}
+
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Quản lý Biến thể</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Product")">Quay lại danh sách</a>
+    </div>
+    <div class="small text-muted mb-2">Sản phẩm ID: @p.PRODUCT_ID - @p.PRODUCT_NAME</div>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show p-2 mb-2">
+            @ViewBag.Success <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show p-2 mb-2">
+            @ViewBag.Error <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        @* Form Thêm / Sửa *@
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 80px; z-index:1;">
+                <div class="card-body">
+                    <h6 class="mb-3 text-primary">@((edit == null) ? "Thêm biến thể mới" : ("Sửa biến thể #" + edit.VARIANT_ID))</h6>
+                    <form method="POST" action="@Url.Action("SaveVariant", "Product")">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="PRODUCT_ID" value="@p.PRODUCT_ID" />
+                        <input type="hidden" name="VARIANT_ID" value="@(edit?.VARIANT_ID ?? 0)" />
+
+                        <div class="mb-2">
+                            <label>Size</label>
+                            <select class="form-select form-select-sm" name="SIZE_ID" required>
+                                <option value="">-- Chọn Size --</option>
+                                @foreach (var s in Model.Sizes)
+                                {
+                                    <option value="@s.SIZE_ID" @(edit?.SIZE_ID == s.SIZE_ID ? "selected" : "")>@s.SIZE_NAME</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label>Màu sắc</label>
+                            <select class="form-select form-select-sm" name="COLOR_ID" required>
+                                <option value="">-- Chọn Màu --</option>
+                                @foreach (var c in Model.Colors)
+                                {
+                                    <option value="@c.COLOR_ID" @(edit?.COLOR_ID == c.COLOR_ID ? "selected" : "")>@c.COLOR_NAME</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label>SKU</label>
+                            <input type="text" name="SKU" class="form-control form-control-sm" value="@(edit?.SKU)" required />
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label>Giá</label>
+                                <input type="number" name="PRICE" class="form-control form-control-sm" value="@(edit?.PRICE ?? 0)" min="0" required />
+                            </div>
+                            <div class="col-6">
+                                <label>Tồn kho</label>
+                                <input type="number" name="STOCK" class="form-control form-control-sm" value="@(edit?.STOCK ?? 0)" min="0" required />
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-dark">@((edit == null) ? "Lưu biến thể" : "Lưu thay đổi")</button>
+                            @if (edit != null)
+                            {
+                                <a class="btn btn-sm btn-light border" href="@Url.Action("Variants", "Product", new { id = p.PRODUCT_ID })">Hủy sửa</a>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        @* Danh sách biến thể *@
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-sm text-center mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Size</th>
+                                <th>Màu</th>
+                                <th>SKU</th>
+                                <th>Giá</th>
+                                <th>Tồn</th>
+                                <th width="120">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Variants == null || !Model.Variants.Any())
+                            {
+                                <tr><td colspan="6" class="text-muted py-3">Chưa có biến thể nào</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var v in Model.Variants)
+                                {
+                                    <tr class="@(edit != null && edit.VARIANT_ID == v.VARIANT_ID ? "table-active" : "")">
+                                        <td>@(v.SIZES != null ? v.SIZES.SIZE_NAME : "N/A")</td>
+                                        <td>@(v.COLORS != null ? v.COLORS.COLOR_NAME : "N/A")</td>
+                                        <td>@v.SKU</td>
+                                        <td>@String.Format("{0:N0}", v.PRICE)</td>
+                                        <td>@v.STOCK</td>
+                                        <td>
+                                            <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Variants", "Product", new { id = p.PRODUCT_ID, editVariantId = v.VARIANT_ID })">Sửa</a>
+                                            <a class="btn btn-sm btn-outline-danger" href="@Url.Action("DeleteVariantView","Product", new { id = v.VARIANT_ID, product_id = p.PRODUCT_ID })">Xóa</a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

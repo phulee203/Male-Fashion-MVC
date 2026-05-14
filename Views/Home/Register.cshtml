@@ -1,0 +1,75 @@
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="@(Url.Content("~/dist/css/auth.css"))">
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row"><div class="col-lg-12">
+            <div class="breadcrumb__text">
+                <h4>Register</h4>
+                <div class="breadcrumb__links">
+                    <a href="@Url.Content("~")">Home</a>
+                    <span>Create account</span>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card" style="max-width:650px;">
+            <h3 class="auth-title">Create a new account</h3>
+            @if (TempData["Success"] != null) { <div class="alert alert-success text-center mb-4">@TempData["Success"]</div> }
+            @if (ViewBag.Error != null) { <div class="alert alert-danger mb-4"><i class="fa fa-exclamation-circle"></i> @ViewBag.Error</div> }
+            @using (Html.BeginForm("Register", "Home", FormMethod.Post, new { @class = "mt-3" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Last name & middle name <span class="text-danger">*</span></label>
+                            <input name="LAST_NAME" class="form-control" required placeholder="Nguyen Van">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>First name <span class="text-danger">*</span></label>
+                            <input name="FIRST_NAME" class="form-control" required placeholder="A">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email address <span class="text-danger">*</span></label>
+                    <input type="email" name="EMAIL" class="form-control" required placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone number <span class="text-danger">*</span></label>
+                    <input name="PHONE" class="form-control" required placeholder="09xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Shipping address</label>
+                    <input name="ADDRESS" class="form-control" placeholder="Street, District...">
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Password <span class="text-danger">*</span></label>
+                            <input type="password" name="password" class="form-control" required minlength="6">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Confirm password <span class="text-danger">*</span></label>
+                            <input type="password" name="confirmPassword" class="form-control" required minlength="6">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="site-btn mt-3">Register</button>
+            }
+            <div class="auth-alt">
+                Already have an account? <a href="@Url.Action("Login","Home")">Sign in here</a>
+            </div>
+        </div>
+    </div>
+</section>

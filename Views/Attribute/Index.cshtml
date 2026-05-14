@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "Quản trị Thuộc tính sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <h4 class="mb-4 fw-bold">Quản lý Thuộc tính sản phẩm</h4>
+
+    @* Sử dụng ViewBag để hiện thông báo *@
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-check-circle me-1"></i> @ViewBag.Success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                @* Truyền tham số từ URL vào Action con *@
+                @Html.Action("BrandTable", "Attribute", new { brand_search = Request.QueryString["brand_search"] })
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                @Html.Action("TagTable", "Attribute", new { tag_search = Request.QueryString["tag_search"] })
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                @Html.Action("SizeTable", "Attribute", new { size_search = Request.QueryString["size_search"] })
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                @Html.Action("ColorTable", "Attribute", new { color_search = Request.QueryString["color_search"] })
+            </div>
+        </div>
+    </div>
+</div>

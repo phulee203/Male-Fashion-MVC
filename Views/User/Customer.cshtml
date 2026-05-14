@@ -1,0 +1,81 @@
+@using malefashion.Models
+@model IEnumerable<USERS>
+@{
+    ViewBag.Title = "Khách hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    string q = ViewBag.SearchQuery as string ?? "";
+}
+
+<div id="pane-customers" class="container-fluid p-0 mt-2">
+    <h4 class="mb-4 fw-bold">Quản lý Khách hàng</h4>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success py-1 mb-2">@ViewBag.Success</div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger py-1 mb-2">@ViewBag.Error</div>
+    }
+
+    <form action="@Url.Action("Customer", "User")" method="GET">
+        <div class="d-flex flex-wrap align-items-center sticky-top bg-white pt-2 pb-2 border-bottom"
+             style="z-index:10;">
+            <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                <input class="form-control form-control-sm w-auto" name="q" value="@q"
+                       placeholder="Tìm tên / email / phone" />
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th class="text-end">Sửa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Không có dữ liệu</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.USER_ID</td>
+                            <td>@u.FIRST_NAME @u.LAST_NAME</td>
+                            <td>@u.EMAIL</td>
+                            <td>@u.PHONE</td>
+                            <td>
+                                <form method="post"
+                                      action="@Url.Action("ToggleStatus", "User", new { id = u.USER_ID })">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm @(u.STATUS == "active" ? "btn-success" : "btn-secondary")"
+                                            title="Đổi trạng thái">
+                                        @u.STATUS
+                                    </button>
+                                </form>
+                            </td>
+                            <td>@(u.CREATED_AT.HasValue? u.CREATED_AT.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                            <td class="text-end">
+                                <span class="text-muted small">Chỉ đổi trạng thái</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

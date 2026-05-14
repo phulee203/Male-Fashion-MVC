@@ -1,0 +1,35 @@
+@using malefashion.Models
+@model CONTACTS
+@{
+    ViewBag.Title = "Xóa liên hệ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h6 class="mb-0">Xác nhận xóa liên hệ</h6>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.Error != null)
+            {<div class="alert alert-danger">@ViewBag.Error</div>}
+            @if (ViewBag.Success != null)
+            {<div class="alert alert-success">@ViewBag.Success</div>}
+
+            <table class="table table-sm w-auto">
+                <tr><th>ID</th><td>@Model.CONTACT_ID</td></tr>
+                <tr><th>Người gửi</th><td>@Model.NAME</td></tr>
+                <tr><th>Email</th><td>@Model.EMAIL</td></tr>
+                <tr><th>Trạng thái</th><td>@Model.STATUS</td></tr>
+                <tr><th>Ngày gửi</th><td>@(Model.CREATED_AT.HasValue ? Model.CREATED_AT.Value.ToString("dd/MM/yyyy HH:mm") : "")</td></tr>
+                <tr><th>Nội dung</th><td><div class="small text-muted">@Model.MESSAGE</div></td></tr>
+            </table>
+            <p class="text-danger mt-2">Bạn chắc chắn muốn xóa liên hệ này? Hành động không thể hoàn tác.</p>
+
+            <form method="POST" action="@Url.Action("Destroy","Contact", new { id = Model.CONTACT_ID })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index","Contact")">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

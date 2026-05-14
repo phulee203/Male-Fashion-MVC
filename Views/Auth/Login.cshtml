@@ -1,0 +1,143 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .login-wrapper {
+            display: flex;
+            height: 100%;
+        }
+
+        .login-sidebar {
+            width: 45%;
+            background-color: #1e1e2d;
+            /* Màu giống Sidebar Admin */
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* lớp phủ để đảm bảo chữ trắng nổi bật trên ảnh */
+        .login-sidebar::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7); /* đậm hơn */
+            /* overlay tối nhẹ */
+        }
+
+        .login-sidebar>* {
+            position: relative;
+            /* để nội dung nằm trên overlay */
+        }
+
+        .login-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            padding: 12px;
+        }
+
+        .btn-login {
+            background: #1e1e2d;
+            color: #fff;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background: #000;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-sidebar d-none d-lg-flex">
+            <h1>Malefashion<span style="color: #e53637">.</span></h1>
+            <p class="opacity-75">Hệ thống quản trị dành riêng cho cửa hàng thời trang nam. Quản lý sản phẩm, đơn hàng
+                và khách hàng một cách hiệu quả.</p>
+        </div>
+        <div class="login-main">
+            <div class="login-box">
+                <h4 class="fw-bold mb-4">Đăng nhập</h4>
+
+                <div id="alert-box" class="alert alert-danger d-none small"></div>
+
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" value="admin@gmail.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" value="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-login">Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $('#loginForm').on('submit', function (e) {
+            e.preventDefault();
+            const btn = $('.btn-login');
+            btn.prop('disabled', true).text('Đang xử lý...');
+
+            $.post('@Url.Action("DoLogin", "Auth")', $(this).serialize(), function (res) {
+                if (res.success) {
+                    // Chuyển hướng đến trang quản lý nhân viên hoặc doanh thu sau khi login
+                    window.location.href = '@Url.Action("Index", "Revenue")';
+                } else {
+                    $('#alert-box').removeClass('d-none').text(res.message);
+                    btn.prop('disabled', false).text('Đăng nhập');
+                }
+            }).fail(function () {
+                $('#alert-box').removeClass('d-none').text("Lỗi kết nối server.");
+                btn.prop('disabled', false).text('Đăng nhập');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+﻿@model IEnumerable<malefashion.Models.CartItemView>
+
+@{
+    ViewBag.Title = "Shopping Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    decimal subtotal = ViewBag.Subtotal != null
+        ? (decimal)ViewBag.Subtotal
+        : (Model != null ? Model.Sum(x => x.LineTotal) : 0);
+
+    decimal discount = ViewBag.Discount != null ? (decimal)ViewBag.Discount : 0;
+    decimal total = ViewBag.Total != null ? (decimal)ViewBag.Total : (subtotal - discount);
+
+    string appliedCode = ViewBag.AppliedCouponCode as string;
+    string couponMessage = ViewBag.CouponMessage as string;
+}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Shopping Cart</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Action("Index","Home")">Home</a>
+                        <a href="@Url.Action("Index","Shop")">Shop</a>
+                        <span>Shopping Cart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Shopping Cart Section Begin -->
+<section class="shopping-cart spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="shopping__cart__table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="product__cart__item">
+                                            <div class="product__cart__item__pic">
+                                                <img src="@Url.Content(item.ImageUrl)" alt="" style="width:90px;height:90px;object-fit:cover;">
+                                            </div>
+                                            <div class="product__cart__item__text">
+                                                <h6>@item.Name</h6>
+                                                <h5>
+                                                    ₫@((item.UnitPrice / 1000).ToString("N0"))k
+                                                </h5>
+                                                @if (!string.IsNullOrEmpty(item.Size) || !string.IsNullOrEmpty(item.Color))
+                                                {
+                                                    {<span>Size: @item.Size, Color: @item.Color</span>}
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="quantity__item">
+                                            <div class="quantity">
+                                                <div class="pro-qty-2">
+                                                    <input type="text"
+                                                           value="@item.Quantity"
+                                                           data-variant-id="@item.VariantId" />
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="cart__price">
+                                            ₫@((item.LineTotal / 1000).ToString("N0"))k
+                                        </td>
+                                        <td class="cart__close">
+                                            <a href="@Url.Action("RemoveFromCart","Cart", new { VARIANT_ID = item.VariantId })">
+                                                <i class="fa fa-close"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        Your cart is empty
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="continue__btn">
+                            <a href="@Url.Action("Index","Shop")">Continue Shopping</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="continue__btn update__btn">
+                            <a href="@Url.Action("Index","Cart")"><i class="fa fa-spinner"></i> Refresh cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="cart__discount">
+                    <h6>Discount codes</h6>
+
+                    @if (!string.IsNullOrEmpty(couponMessage))
+                    {
+                        <p style="color:red;margin-bottom:4px;">@couponMessage</p>
+                    }
+
+                    @using (Html.BeginForm("ApplyCoupon", "Cart", FormMethod.Post))
+                    {
+                        <input type="text"
+                               name="code"
+                               placeholder="Coupon code"
+                               value="@(appliedCode ?? "")" />
+                        <button type="submit">Apply</button>
+                    }
+                </div>
+                <div class="cart__total">
+                    <h6>Cart total</h6>
+                    <ul>
+                        <li>
+                            Subtotal
+                            <span>₫@((subtotal / 1000).ToString("N0"))k</span>
+                        </li>
+                        @if (discount > 0)
+                        {
+                            <li>
+                                Discount @if (!string.IsNullOrEmpty(appliedCode)) { @("("+appliedCode+")") }
+                                <span>-₫@((discount / 1000).ToString("N0"))k</span>
+                            </li>
+                        }
+                        <li>
+                            Total
+                            <span>₫@((total / 1000).ToString("N0"))k</span>
+                        </li>
+                    </ul>
+                    @if (Model != null && Model.Any())
+                    {
+                        <a href="@Url.Action("Checkout", "Cart")" class="primary-btn">Proceed to checkout</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shopping Cart Section End -->
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(function () {
+            // Khi người dùng sửa số lượng bằng tay
+            $('.pro-qty-2 input').on('change', function () {
+                var newQty = $(this).val() || 1;
+                var varId = $(this).data('variant-id');
+                window.location.href = '@Url.Action("UpdateCart", "Cart")'
+                    + '?VARIANT_ID=' + encodeURIComponent(varId)
+                    + '&QUANTITY=' + encodeURIComponent(newQty);
+            });
+
+            // Nếu template có nút + / - (class .qtybtn) thì xử lý luôn
+            $('.pro-qty-2').on('click', '.qtybtn', function () {
+                var $input = $(this).siblings('input');
+                var varId = $input.data('variant-id');
+                setTimeout(function () {
+                    var newVal = $input.val() || 1;
+                    window.location.href = '@Url.Action("UpdateCart", "Cart")'
+                        + '?VARIANT_ID=' + encodeURIComponent(varId)
+                        + '&QUANTITY=' + encodeURIComponent(newVal);
+                }, 150);
+            });
+        });
+    </script>
+}

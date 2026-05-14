@@ -1,0 +1,77 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    // Alias cho ngắn gọn
+    var p = Model.Product;
+}
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center mb-3">
+        <h5 class="mb-0 me-auto">Cập nhật sản phẩm #@p.PRODUCT_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Product")">Quay lại danh sách</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            @* Action trỏ về EditProduct (POST) *@
+            <form method="POST" action="@Url.Action("EditProduct", "Product")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="PRODUCT_ID" value="@p.PRODUCT_ID" />
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Tên sản phẩm</label>
+                        <input name="PRODUCT_NAME" class="form-control form-control-sm" value="@p.PRODUCT_NAME" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold">Danh mục</label>
+                        <select name="CATEGORY_ID" class="form-select form-select-sm">
+                            <option value="0">-- Chưa chọn --</option>
+                            @if (Model.Categories != null)
+                            {
+                                foreach (var c in Model.Categories)
+                                {
+                                    <option value="@c.CATEGORY_ID" @(p.CATEGORY_ID == c.CATEGORY_ID ? "selected" : "")>@c.CATEGORY_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold">Thương hiệu</label>
+                        <select name="BRAND_ID" class="form-select form-select-sm">
+                            <option value="0">-- Chưa chọn --</option>
+                            @if (Model.Brands != null)
+                            {
+                                foreach (var b in Model.Brands)
+                                {
+                                    <option value="@b.BRAND_ID" @(p.BRAND_ID == b.BRAND_ID ? "selected" : "")>@b.BRAND_NAME</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Mô tả ngắn</label>
+                        <input name="SHORT_DESCRIPTION" class="form-control form-control-sm" value="@p.SHORT_DESCRIPTION" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Mô tả chi tiết</label>
+                        <textarea name="DESCRIPTION" class="form-control form-control-sm" rows="4">@p.DESCRIPTION</textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Cài đặt hiển thị</label>
+                        <div class="d-flex flex-wrap gap-3 mt-1">
+                            <label class="small"><input type="checkbox" name="IS_NEW_ARRIVAL" value="true" @(p.IS_NEW_ARRIVAL == true ? "checked" : "") /> New Arrival</label>
+                            <label class="small"><input type="checkbox" name="IS_HOT_SALE" value="true" @(p.IS_HOT_SALE == true ? "checked" : "") /> Hot Sale</label>
+                            <label class="small"><input type="checkbox" name="IS_BEST_SELLER" value="true" @(p.IS_BEST_SELLER == true ? "checked" : "") /> Best Seller</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-sm btn-primary">Cập nhật</button>
+                    <a class="btn btn-sm btn-light border" href="@Url.Action("Index", "Product")">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

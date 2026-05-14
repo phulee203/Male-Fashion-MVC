@@ -1,0 +1,103 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Quản lý ảnh";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    // Alias
+    var p = Model.Product;
+}
+
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Quản lý Ảnh sản phẩm</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Product")">Quay lại danh sách</a>
+    </div>
+    <div class="small text-muted mb-2">Sản phẩm ID: @p.PRODUCT_ID - @p.PRODUCT_NAME</div>
+
+    @* Hiển thị thông báo *@
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show p-2 mb-2">
+            @ViewBag.Success <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show p-2 mb-2">
+            @ViewBag.Error <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card bg-light mb-3">
+        <div class="card-body p-3">
+            <form method="POST" action="@Url.Action("UploadImage", "Product")" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="product_id" value="@p.PRODUCT_ID" />
+                <div class="row align-items-end g-2">
+                    <div class="col-md-7">
+                        <label>Chọn file ảnh</label>
+                        <input type="file" name="image" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="mb-1">Là Thumbnail?</label>
+                        <select name="is_thumbnail" class="form-select form-select-sm">
+                            <option value="false">Không</option>
+                            <option value="true">Có</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-dark btn-sm w-100">
+                            <i class="fa fa-upload"></i> Upload
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th width="50">ID</th>
+                    <th>Hình ảnh</th>
+                    <th>Đường dẫn (URL)</th>
+                    <th>Vai trò</th>
+                    <th width="180">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Images == null || !Model.Images.Any())
+                {
+                    <tr><td colspan="5" class="text-muted">Chưa có ảnh nào</td></tr>
+                }
+                else
+                {
+                    foreach (var img in Model.Images)
+                    {
+                        <tr>
+                            <td>@img.IMAGE_ID</td>
+                            <td><img src="@img.IMAGE_URL" style="height: 50px; border: 1px solid #ddd;" /></td>
+                            <td class="text-start small text-break">@img.IMAGE_URL</td>
+                            <td>
+                                @(img.IS_THUMBNAIL == true ? Html.Raw("<span class='badge bg-success'>Thumbnail</span>") : Html.Raw("<span class='badge bg-secondary'>Normal</span>"))
+                            </td>
+                            <td>
+                                @if (img.IS_THUMBNAIL != true)
+                                {
+                                    <form method="POST" action="@Url.Action("SetThumbnail", "Product")" style="display:inline-block">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="image_id" value="@img.IMAGE_ID" />
+                                        <button class="btn btn-sm btn-outline-dark">Đặt làm Thumb</button>
+                                    </form>
+                                }
+                                <a class="btn btn-sm btn-outline-danger" href="@Url.Action("DeleteImageView","Product", new { image_id = img.IMAGE_ID })">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

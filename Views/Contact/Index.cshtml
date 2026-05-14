@@ -1,0 +1,96 @@
+@using malefashion.Models
+@model IEnumerable<CONTACTS>
+@{
+    ViewBag.Title = "Liên hệ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    string status = ViewBag.Status as string ?? "";
+    string search = ViewBag.Search as string ?? "";
+}
+<div id="pane-contacts" class="container-fluid p-0 mt-2">
+    <h4 class="mb-4 fw-bold">Quản lý Liên hệ</h4>
+    @if (ViewBag.Success != null)
+    {<div class="alert alert-success">@ViewBag.Success</div>}
+    @if (ViewBag.Error != null)
+    {<div class="alert alert-danger">@ViewBag.Error</div>}
+
+    <form action="@Url.Action("Index","Contact")" method="GET">
+        <div class="d-flex flex-wrap align-items-center sticky-top bg-white pt-2 pb-2 border-bottom" style="z-index:10;">
+            <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                <select class="form-select form-select-sm w-auto" name="status" onchange="this.form.submit()">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="new" @(status == "new" ? "selected" : "")>New</option>
+                    <option value="read" @(status == "read" ? "selected" : "")>Read</option>
+                    <option value="replied" @(status == "replied" ? "selected" : "")>Replied</option>
+                </select>
+                <input class="form-control" name="search" value="@search" placeholder="Tìm tên / email...">
+                <button class="btn btn-outline-secondary"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Người gửi</th>
+                    <th>Thành viên (User)</th>
+                    <th width="30%">Nội dung</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày gửi</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted">Không tìm thấy liên hệ nào.</td></tr>
+                }
+                else
+                {
+                    foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.CONTACT_ID</td>
+                            <td>
+                                <strong>@c.NAME</strong><br />
+                                <span class="text-muted small">@c.EMAIL</span>
+                            </td>
+                            <td>
+                                @if (c.USER_ID.HasValue && c.USERS != null)
+                                {
+                                    <strong>[ @c.USER_ID ]</strong> @($"{c.USERS.FIRST_NAME} {c.USERS.LAST_NAME}")
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark">Khách vãng lai</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 300px;" title="@c.MESSAGE">
+                                    @c.MESSAGE
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var badgeClass = "secondary";
+                                    var label = "Unknown";
+                                    if (string.Equals(c.STATUS, "new", StringComparison.OrdinalIgnoreCase)) { badgeClass = "info"; label = "Mới"; }
+                                    else if (string.Equals(c.STATUS, "read", StringComparison.OrdinalIgnoreCase)) { badgeClass = "warning"; label = "Đã xem"; }
+                                    else if (string.Equals(c.STATUS, "replied", StringComparison.OrdinalIgnoreCase)) { badgeClass = "success"; label = "Đã trả lời"; }
+                                }
+                                <span class="badge bg-@badgeClass">@label</span>
+                            </td>
+                            <td>@(c.CREATED_AT.HasValue ? c.CREATED_AT.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Show","Contact", new { id = c.CONTACT_ID })">Xem</a>
+                                <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit","Contact", new { id = c.CONTACT_ID })">Sửa</a>
+                                <a class="btn btn-sm btn-outline-danger" href="@Url.Action("Delete","Contact", new { id = c.CONTACT_ID })">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var p = Model.Product;
+}
+<div class="container-fluid p-0">
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-header bg-danger text-white">
+            <span class="fw-bold">Xác nhận xóa</span>
+        </div>
+        <div class="card-body">
+            <p>Bạn có chắc muốn xóa sản phẩm <b>@p.PRODUCT_NAME</b> (ID: @p.PRODUCT_ID)?</p>
+            <form method="POST" action="@Url.Action("Destroy", "Product", new { id = p.PRODUCT_ID })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                <a class="btn btn-light btn-sm border" href="@Url.Action("Index", "Product")">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>

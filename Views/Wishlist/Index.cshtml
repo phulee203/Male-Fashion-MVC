@@ -1,0 +1,139 @@
+﻿@using System.Linq
+@model IEnumerable<malefashion.Models.ProductItemView>
+
+@{
+    ViewBag.Title = "Wishlist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Wishlist</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Action("Index","Home")">Home</a>
+                        <span>Wishlist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shop spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+
+                @* Thông báo *@
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+
+                @if (Model != null && Model.Any())
+                {
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            @Html.Partial("_ProductItem", item)
+                        }
+                    </div>
+
+                    @* Hàng action *@
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a href="@Url.Action("Index", "Shop")" class="site-btn">Continue Shopping</a>
+
+                        @using (Html.BeginForm("Clear", "Wishlist", FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc muốn xóa toàn bộ wishlist?');" }))
+                        {
+                            <button type="submit" class="site-btn sb-dark">Clear Wishlist</button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <h4 class="mb-3">Your wishlist is empty</h4>
+                        <a href="@Url.Action("Index", "Shop")" class="primary-btn">Shop now</a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        (function () {
+            // Chỉ bind 1 lần
+            if (window._wishlistPageToggleBound) return;
+            window._wishlistPageToggleBound = true;
+
+            var toggleUrl = '@Url.Action("AddToWishlist", "Wishlist")';
+
+            // Dùng capture phase để chặn handler cũ (tránh xung đột)
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.wishlist-toggle');
+                if (!btn) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var productId = btn.getAttribute('data-product-id');
+                if (!productId) return;
+
+                fetch(toggleUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                    },
+                    body: 'PRODUCT_ID=' + encodeURIComponent(productId)
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (!data || !data.success) {
+                            alert('Không thể cập nhật wishlist.');
+                            return;
+                        }
+
+                        var img = btn.querySelector('img');
+
+                        if (data.state === 'added') {
+                            btn.classList.add('active');
+                            if (img) img.src = '@Url.Content("~/dist/img/icon/heart-red.png")';
+                        } else {
+                            btn.classList.remove('active');
+                            if (img) img.src = '@Url.Content("~/dist/img/icon/heart.png")';
+
+                            // Đang ở trang wishlist → xóa item khỏi DOM
+                            if (window.location.pathname.toLowerCase().indexOf('/wishlist') !== -1) {
+                                // wrapper là col chứa product item
+                                var wrapper = btn.closest('.col-lg-3, .col-lg-4, .col-md-6, .col-sm-6');
+                                if (wrapper) {
+                                    wrapper.remove();
+                                } else {
+                                    var item = btn.closest('.product__item');
+                                    if (item) item.remove();
+                                }
+
+                                // Nếu không còn sản phẩm nào thì reload để hiện message trống
+                                var anyLeft = document.querySelector('.product__item');
+                                if (!anyLeft) {
+                                    window.location.reload();
+                                }
+                            }
+                        }
+                    })
+                    .catch(function (err) {
+                        console.error(err);
+                        alert('Có lỗi xảy ra, vui lòng thử lại.');
+                    });
+
+            }, true); // <-- capture phase
+        })();
+    </script>
+}
+

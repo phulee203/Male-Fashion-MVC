@@ -1,0 +1,130 @@
+﻿@model malefashion.Models.ProductsView
+@{
+    ViewBag.Title = "Shop";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var products = Model.Products ?? Enumerable.Empty<malefashion.Models.ProductItemView>();
+    int page = Model.Page;
+    int pageSize = Model.PageSize;
+    string sort = Model.Sort ?? "price_asc";
+
+    decimal? min = Model.Min;
+    decimal? max = Model.Max;
+
+    int? brandId = Model.BrandId;
+    int? tagId = Model.TagId;
+    int? sizeId = Model.SizeId;
+    int? colorId = Model.ColorId;
+    int? categoryId = Model.CategoryId;
+    string q = Model.Q;
+
+    int totalItems = Model.TotalItems;
+    int totalPages = Model.TotalPages;
+
+    Func<int, object> pageRoute = p => new
+    {
+        page = p,
+        pageSize = pageSize,
+        sort = sort,
+        min = min,
+        max = max,
+        brandId = brandId,
+        tagId = tagId,
+        sizeId = sizeId,
+        colorId = colorId,
+        q = q,
+        categoryId = categoryId
+    };
+}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Shop</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Content("~")">Home</a>
+                        <span>Shop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shop Section Begin -->
+<section class="shop spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                @Html.Partial("~/Views/Shop/_Sidebar.cshtml", Model.Sidebar)
+            </div>
+            <div class="col-lg-9">
+                <div class="shop__product__option">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="shop__product__option__left">
+                                <p>Showing @products.Count() of @totalItems results</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="shop__product__option__right">
+                                <p>Sort by price:</p>
+                                <select onchange="location.href='@Url.Action("Index","Shop")' + '@Html.Raw("?")' + new URLSearchParams({ page: 1, pageSize: '@pageSize', sort: this.value, min: '@(min?.ToString() ?? "")', max: '@(max?.ToString() ?? "")', brandId: '@(brandId?.ToString() ?? "")', tagId: '@(tagId?.ToString() ?? "")', sizeId: '@(sizeId?.ToString() ?? "")', colorId: '@(colorId?.ToString() ?? "")', q: '@(q ?? "")', categoryId: '@(categoryId?.ToString() ?? "")' }).toString()">
+                                    <option value="price_asc" @(sort=="price_asc"?"selected":"")>Low to High</option>
+                                    <option value="price_desc" @(sort=="price_desc"?"selected":"")>High to Low</option>
+                                    <option value="newest" @(sort=="newest"?"selected":"")>Newest</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    @foreach (var p in products)
+                    {
+                        @Html.Partial("~/Views/Shared/_ProductItem.cshtml", p)
+                    }
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="product__pagination">
+                            @if (page > 1)
+                            {
+                                <a href="@Url.Action("Index","Shop", pageRoute(page - 1))"><i class="fa fa-angle-left"></i></a>
+                            }
+                            @{
+                                var start = Math.Max(1, page - 2);
+                                var end = Math.Min(totalPages, page + 2);
+                                for (var i = start; i <= end; i++)
+                                {
+                                    if (i == page)
+                                    {
+                                        <a class="active" href="@Url.Action("Index","Shop", pageRoute(i))">@i</a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@Url.Action("Index","Shop", pageRoute(i))">@i</a>
+                                    }
+                                }
+                                if (end < totalPages)
+                                {
+                                    <span>...</span>
+                                    <a href="@Url.Action("Index","Shop", pageRoute(totalPages))">@totalPages</a>
+                                }
+                            }
+                            @if (page < totalPages)
+                            {
+                                <a href="@Url.Action("Index","Shop", pageRoute(page + 1))"><i class="fa fa-angle-right"></i></a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shop Section End -->

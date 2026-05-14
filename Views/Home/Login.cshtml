@@ -1,0 +1,43 @@
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="@(Url.Content("~/dist/css/auth.css"))">
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row"><div class="col-lg-12">
+            <div class="breadcrumb__text">
+                <h4>Login</h4>
+                <div class="breadcrumb__links">
+                    <a href="@Url.Content("~")">Home</a>
+                    <span>Login</span>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <h3 class="auth-title">Welcome back</h3>
+            @if (TempData["Success"] != null) { <div class="alert alert-success text-center mb-4">@TempData["Success"]</div> }
+            @if (ViewBag.Error != null) { <div class="alert alert-danger mb-4"><i class="fa fa-exclamation-circle"></i> @ViewBag.Error</div> }
+            @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "mt-3" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label>Login email</label>
+                    <input type="email" name="email" class="form-control" placeholder="customer@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter your password..." required minlength="6">
+                </div>
+                <button type="submit" class="site-btn">Sign in</button>
+            }
+            <div class="auth-alt">
+                Don’t have an account? <a href="@Url.Action("Register","Home")">Register now</a>
+            </div>
+        </div>
+    </div>
+</section>

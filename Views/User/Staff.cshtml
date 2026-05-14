@@ -1,0 +1,96 @@
+﻿@model IEnumerable<malefashion.Models.USERS>
+@{
+    ViewBag.Title = "Quản lý nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    string q = ViewBag.SearchQuery as string ?? "";
+}
+
+<div id="pane-staff" class="mt-2">
+    <h4 class="mb-4 fw-bold">Quản lý Nhân viên</h4>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success py-2 mb-3">@ViewBag.Success</div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger py-2 mb-3">@ViewBag.Error</div>
+    }
+
+    <form action="@Url.Action("Staff", "User")" method="GET">
+        <div class="d-flex flex-wrap align-items-center sticky-top bg-white pt-2 pb-2 border-bottom" style="z-index:10;">
+            <a class="btn btn-dark" href="@Url.Action("Create","User")">
+                <i class="fa fa-plus"></i> Thêm nhân viên
+            </a>
+            <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                <input class="form-control form-control-sm w-auto" name="q" value="@q"
+                       placeholder="Tìm tên / email / phone" />
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end pe-4">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var u in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">@u.USER_ID</td>
+                                    <td class="fw-bold">@u.FIRST_NAME @u.LAST_NAME</td>
+                                    <td>@u.EMAIL</td>
+                                    <td>@(string.IsNullOrEmpty(u.PHONE) ? "-" : u.PHONE)</td>
+                                    <td>
+                                        <span class="badge @(u.ROLE == "admin" ? "bg-dark" : "bg-info")">
+                                            @u.ROLE
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form method="post" action="@Url.Action("ToggleStatus", new { id = u.USER_ID })">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-sm @(u.STATUS == "active" ? "btn-success" : "btn-secondary")"
+                                                    title="Bấm để đổi trạng thái" style="font-size: 12px; font-weight: 600;">
+                                                @u.STATUS
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="small text-muted">
+                                        @(u.CREATED_AT.HasValue? u.CREATED_AT.Value.ToString("dd/MM/yyyy") : "-")
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="@Url.Action("Edit", new { id = u.USER_ID })"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Sửa
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">Không có dữ liệu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+@using malefashion.Models
+@model IEnumerable<COUPONS>
+@{
+    ViewBag.Title = "Mã giảm giá";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div id="pane-coupons" class="container-fluid p-0 mt-2">
+    <h4 class="mb-4 fw-bold">Quản lý Mã giảm giá</h4>
+
+    @* Hiển thị thông báo từ ViewBag *@
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-2">
+            @ViewBag.Success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-2">
+            @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @using (Html.BeginForm("Index", "Coupon", FormMethod.Post))
+    {
+        <div class="d-flex flex-wrap align-items-center sticky-top bg-white pt-2 pb-2 border-bottom" style="z-index:10;">
+            <a class="btn btn-dark" href="@Url.Action("Create", "Coupon")">
+                <i class="fa fa-plus"></i> Thêm coupon
+            </a>
+
+            <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                <select class="form-select form-select-sm w-auto" name="status" onchange="this.form.submit()">
+                    <option value="">-- Chọn trạng thái --</option>
+                    <option value="-">Tất cả trạng thái</option>
+                    <option value="1">Đang hoạt động</option>
+                    <option value="0">Ngừng</option>
+                </select>
+
+                <input class="form-control form-control-sm w-auto" name="search" placeholder="Tìm mã coupon..." />
+
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+    }
+
+    <div class="table-responsive mt-3">
+        <table class="table table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Mã</th>
+                    <th>Loại giảm</th>
+                    <th>Giá trị</th>
+                    <th>Hết hạn</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center">Chưa có mã giảm giá nào.</td></tr>
+                }
+                else
+                {
+                    foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.COUPON_ID</td>
+                            <td><code>@c.COUPON_CODE</code></td>
+                            <td>
+                                @if (c.DISCOUNT_TYPE == "PERCENTAGE")
+                                {
+                                    <span class="badge bg-info text-dark">% Percentage</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">$ Fixed</span>
+                                }
+                            </td>
+                            <td>@(c.DISCOUNT_TYPE == "PERCENTAGE" ? String.Format("{0:N0}%", c.DISCOUNT_VALUE) : String.Format("{0:N0}", c.DISCOUNT_VALUE))</td>
+                            <td>@(c.EXPIRY_DATE.HasValue ? c.EXPIRY_DATE.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                            <td>
+                                @if (c.IS_ACTIVE == true)
+                                {
+                                    <span class="badge bg-success">Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Ngừng</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit","Coupon", new { id = c.COUPON_ID })">Sửa</a>
+
+                                <form action="@Url.Action("Toggle","Coupon", new { id = c.COUPON_ID })" method="POST" style="display:inline-block;">
+                                    @Html.AntiForgeryToken()
+                                    @if (c.IS_ACTIVE == true)
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Ngừng</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Kích hoạt</button>
+                                    }
+                                </form>
+
+                                <a class="btn btn-sm btn-outline-danger" href="@Url.Action("Delete","Coupon", new { id = c.COUPON_ID })">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

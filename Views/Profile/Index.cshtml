@@ -1,0 +1,80 @@
+﻿@model malefashion.Models.USERS
+@{
+    ViewBag.Title = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <h4 class="fw-bold mb-4">Hồ sơ cá nhân</h4>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-check-circle me-1"></i> @ViewBag.Success
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm text-center h-100">
+                <div class="card-body p-5">
+                    <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center text-primary fw-bold mb-3"
+                         style="width: 100px; height: 100px; font-size: 40px;">
+                        @Model.LAST_NAME.Substring(0, 1).ToUpper()
+                    </div>
+                    <h5 class="fw-bold">@Model.LAST_NAME @Model.FIRST_NAME</h5>
+                    <div class="text-muted mb-3">@Model.EMAIL</div>
+                    <span class="badge bg-primary">@Model.ROLE.ToUpper()</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 fw-bold">
+                    <i class="fas fa-user-edit me-1"></i> Cập nhật thông tin
+                </div>
+                <div class="card-body p-4">
+                    <form action="@Url.Action("Update")" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Email</label>
+                            <input type="text" class="form-control bg-light" value="@Model.EMAIL" readonly disabled>
+                            <div class="form-text">Email dùng để đăng nhập, không thể thay đổi.</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ (First Name)</label>
+                                <input type="text" name="FIRST_NAME" class="form-control" value="@Model.FIRST_NAME" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tên (Last Name)</label>
+                                <input type="text" name="LAST_NAME" class="form-control" value="@Model.LAST_NAME" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại</label>
+                                <input type="text" name="PHONE" class="form-control" value="@Model.PHONE">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Địa chỉ</label>
+                                <input type="text" name="ADDRESS" class="form-control" value="@Model.ADDRESS">
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-dark px-4">
+                                <i class="fas fa-save me-1"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

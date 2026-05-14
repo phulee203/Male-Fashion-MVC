@@ -1,0 +1,90 @@
+﻿@model malefashion.Models.USERS
+@{
+    ViewBag.Title = "Chỉnh sửa nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid p-0">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="mb-0 fw-bold">Chỉnh sửa thông tin</h4>
+                <a href="@Url.Action("Staff")" class="btn btn-light border">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    @if (ViewBag.Error != null)
+                    {<div class="alert alert-danger">@ViewBag.Error</div>}
+                    @if (ViewBag.Success != null)
+                    {<div class="alert alert-success">@ViewBag.Success</div>}
+
+                    <form action="@Url.Action("Edit")" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="USER_ID" value="@Model.USER_ID" />
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Họ (First Name) <span class="text-danger">*</span></label>
+                                <input type="text" name="FIRST_NAME" class="form-control" required value="@Model.FIRST_NAME">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Tên (Last Name) <span class="text-danger">*</span></label>
+                                <input type="text" name="LAST_NAME" class="form-control" required value="@Model.LAST_NAME">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="EMAIL" class="form-control" required value="@Model.EMAIL">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Số điện thoại</label>
+                                <input type="text" name="PHONE" class="form-control" value="@Model.PHONE">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Địa chỉ</label>
+                            <input type="text" name="ADDRESS" class="form-control" value="@Model.ADDRESS">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Vai trò (Role)</label>
+                                <select name="ROLE" class="form-select">
+                                    <option value="staff" @(Model.ROLE == "staff" ? "selected" : "")>Nhân viên (Staff)</option>
+                                    <option value="admin" @(Model.ROLE == "admin" ? "selected" : "")>Quản trị viên (Admin)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Trạng thái</label>
+                                <select name="STATUS" class="form-select">
+                                    <option value="active" @(Model.STATUS == "active" ? "selected" : "")>Hoạt động (Active)</option>
+                                    <option value="inactive" @(Model.STATUS == "inactive" ? "selected" : "")>Đã khóa (Inactive)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Mật khẩu mới</label>
+                            <input type="password" name="PASSWORD" class="form-control" autocomplete="new-password" placeholder="Bỏ trống nếu không muốn thay đổi">
+                            <div class="form-text text-muted">Chỉ nhập vào đây nếu bạn muốn đặt lại mật khẩu cho nhân viên này.</div>
+                        </div>
+
+                        <div class="text-end">
+                            <a href="@Url.Action("Staff")" class="btn btn-light me-2">Hủy bỏ</a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fas fa-check me-1"></i> Cập nhật
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

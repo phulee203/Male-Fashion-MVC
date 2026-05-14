@@ -1,0 +1,595 @@
+@model malefashion.Models.ProductDetailsView
+@using System.Web.Helpers
+
+@{
+    var product = Model.Product;
+    var images = Model.Images ?? new List<malefashion.Models.PRODUCT_IMAGES>();
+    var defaultVariant = Model.DefaultVariant;
+    var uniqueSizes = Model.UniqueSizes ?? new List<malefashion.Models.SIZES>();
+    var uniqueColors = Model.UniqueColors ?? new List<malefashion.Models.COLORS>();
+    var reviews = Model.Reviews ?? new List<malefashion.Models.PRODUCT_REVIEWS>();
+    var avgRatingInt = (int)Math.Round(Model.AverageRating);
+    var reviewsCount = reviews.Count();
+    var priceText = defaultVariant != null
+    ? string.Format("{0:N0} VNĐ", defaultVariant.PRICE)
+    : "Liên hệ";
+    var defaultStock = defaultVariant?.STOCK ?? 0;
+}
+
+<!-- Shop Details Section Begin -->
+<section class="shop-details">
+    <!-- PHẦN HÌNH ẢNH -->
+    <div class="product__details__pic">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="product__details__breadcrumb">
+                        <a href="@Url.Action("Index", "Home")">Home</a>
+                        <a href="@Url.Action("Index", "Shop")">Shop</a>
+                        <span>@product.PRODUCT_NAME</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Thumbnails -->
+                <div class="col-lg-3 col-md-3">
+                    <ul class="nav nav-tabs scrollable-thumbs" role="tablist">
+                        @if (images.Any())
+                        {
+                            var idx = 0;
+                            foreach (var img in images)
+                            {
+                                var activeClass = idx == 0 ? "active" : "";
+                                <li class="nav-item">
+                                    <a class="nav-link @activeClass" data-toggle="tab" href="#tabs-@idx" role="tab">
+                                        <div class="product__thumb__pic set-bg" data-setbg="@img.IMAGE_URL">
+                                        </div>
+                                    </a>
+                                </li>
+                                idx++;
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#tabs-0" role="tab">
+                                    <div class="product__thumb__pic set-bg"
+                                        data-setbg="https://placehold.co/400x520?text=No+Image">
+                                    </div>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Ảnh lớn -->
+                <div class="col-lg-6 col-md-9">
+                    <div class="tab-content">
+                        @if (images.Any())
+                        {
+                            var idx = 0;
+                            foreach (var img in images)
+                            {
+                                var activeClass = idx == 0 ? "active" : "";
+                                <div class="tab-pane @activeClass" id="tabs-@idx" role="tabpanel">
+                                    <div class="product__details__pic__item">
+                                        <img src="@img.IMAGE_URL" alt="@product.PRODUCT_NAME" />
+                                    </div>
+                                </div>
+                                idx++;
+                            }
+                        }
+                        else
+                        {
+                            <div class="tab-pane active" id="tabs-0" role="tabpanel">
+                                <div class="product__details__pic__item">
+                                    <img src="https://placehold.co/400x520?text=No+Image" alt="No Image" />
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN CONTENT -->
+    <div class="product__details__content">
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-8">
+                    <div class="product__details__text">
+                        <h4>@product.PRODUCT_NAME</h4>
+
+                        <!-- Rating -->
+                        <div class="rating">
+                            @for (var i = 1; i <= 5; i++)
+                            {
+                                if (i <= avgRatingInt)
+                                {
+                                    <i class="fa fa-star"></i>
+                                }
+                                else
+                                {
+                                    <i class="fa fa-star-o"></i>
+                                }
+                            }
+                            <span> - @reviewsCount Reviews</span>
+                        </div>
+
+                        <!-- Giá -->
+                        <h3 id="product-price">@priceText</h3>
+
+                        <p>@product.SHORT_DESCRIPTION</p>
+
+                        <!-- Form Add To Cart (chỉ layout, backend tự xử lý sau) -->
+                        <form id="add-to-cart-form" method="post" action="#">
+                            <input type="hidden" name="product_id" value="@product.PRODUCT_ID" />
+                            <input type="hidden" name="variant_id" id="selected_variant_id"
+                                value="@(defaultVariant?.VARIANT_ID.ToString() ?? "")" />
+
+                            <div class="product__details__option">
+                                <!-- SIZE -->
+                                @if (uniqueSizes.Any())
+                                {
+                                    <div class="product__details__option__size">
+                                        <span>Size:</span>
+                                        @foreach (var s in uniqueSizes)
+                                        {
+                                            var isActive = defaultVariant != null && defaultVariant.SIZE_ID == s.SIZE_ID;
+                                            var inputId = $"size-{s.SIZE_ID}";
+                                            <label for="@inputId" class="@(isActive ? "active" : "")">
+                                                @s.SIZE_NAME
+                                                <input type="radio" class="variant-selector" name="size" id="@inputId"
+                                                    value="@s.SIZE_ID" @(isActive ? "checked" : "") />
+                                            </label>
+                                        }
+                                    </div>
+                                }
+
+                                <!-- COLOR -->
+                                @if (uniqueColors.Any())
+                                {
+                                    <div class="product__details__option__color">
+                                        <span>Color:</span>
+                                        @foreach (var c in uniqueColors)
+                                        {
+                                            var isActive = defaultVariant != null && defaultVariant.COLOR_ID == c.COLOR_ID;
+                                            var inputId = $"color-{c.COLOR_ID}";
+                                            <label class="@(isActive ? "active" : "")" style="background:@c.COLOR_CODE;"
+                                                for="@inputId" title="@c.COLOR_NAME">
+                                                <input type="radio" class="variant-selector" name="color" id="@inputId"
+                                                    value="@c.COLOR_ID" @(isActive ? "checked" : "") />
+                                            </label>
+                                        }
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="product__details__cart__option">
+                                <div class="quantity">
+                                    <div class="pro-qty-custom">
+                                        <span class="qty-btn dec">-</span>
+                                        <input type="text" name="quantity" id="quantity_input"
+                                            value="@(defaultStock > 0 ? 1 : 0)" />
+                                        <span class="qty-btn inc">+</span>
+                                    </div>
+                                </div>
+                                <button type="button" id="btn-add-to-cart" class="primary-btn" @(defaultStock <= 0 ?
+                                                                                                                                   "disabled='disabled'" : "")>
+                                    @(defaultStock > 0 ? "add to cart" : "Out of Stock")
+                                </button>
+                            </div>
+                            <div id="stock-alert"
+                                style="color:#e53637;font-size:14px;display:none;margin-top:5px;font-weight:bold;">
+                            </div>
+                        </form>
+
+                        <div class="product__details__btns__option">
+                            <a href="javascript:void(0);" class="wishlist-btn @(Model.IsInWishlist ? "active" : "")"
+                                data-id="@product.PRODUCT_ID">
+                                <i class="fa fa-heart"></i> add to wishlist
+                            </a>
+                        </div>
+
+                        <div class="product__details__last__option">
+                            <h5><span>Guaranteed Safe Checkout</span></h5>
+                            <img src="@(Url.Content("~/dist/img/shop-details/details-payment.png"))" alt="Payment" />
+                            <ul>
+                                <li><span>SKU:</span> <span id="product-sku">@((defaultVariant?.SKU) ?? "N/A")</span>
+                                </li>
+                                <li><span>Categories:</span> @(product.CATEGORIES?.CATEGORY_NAME ?? "Uncategorized")
+                                </li>
+                                <li>
+                                    <span>Tag:</span>
+                                    @string.Join(", ", (product.TAGS ?? new HashSet<malefashion.Models.TAGS>())
+                                                                        .Select(t => t.TAG_NAME))
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÔ TẢ & REVIEWS -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Description -->
+                    <div class="product__details__tab__content mb-5">
+                        <h3 class="mb-3">Description</h3>
+                        @Html.Raw(product.DESCRIPTION ?? "")
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="product__details__tab__content">
+                        <h3 class="mb-3">Customer Reviews (@reviewsCount)</h3>
+
+                        <div class="blog__details__comment">
+                            <h4>Leave a Review</h4>
+                            <form method="post" action="@Url.Action("AddReview", "Shop")">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="product_id" value="@product.PRODUCT_ID" />
+                                <div class="mb-3">
+                                    <label class="form-label d-block font-weight-bold" style="text-align:left;">Đánh giá
+                                        của bạn</label>
+                                    <div class="rating-css">
+                                        <div class="star-icon">
+                                            @for (int r = 5; r >= 1; r--)
+                                            {
+                                                var inputId = $"rating{r}-{product.PRODUCT_ID}";
+                                                <input type="radio" name="rating" id="@inputId" value="@r" />
+                                                <label for="@inputId" class="fa fa-star"></label>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea name="comment" class="form-control" rows="4" placeholder="Your comment..."
+                                        required></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-6 mb-3">
+                                        <input type="text" name="review_name" class="form-control"
+                                            placeholder="Your name" value="@(ViewBag.ReviewName ?? "")" required />
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 mb-3">
+                                        <input type="email" name="review_email" class="form-control"
+                                            placeholder="Your email" value="@(ViewBag.ReviewEmail ?? "")" required />
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="site-btn">Submit Review</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <hr class="my-5" />
+
+                        <!-- DANH SÁCH REVIEW -->
+                        <div class="mb-4">
+                            <h3 class="mb-2">Ratings & Reviews</h3>
+                            <div class="d-flex align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-2 font-weight-bold" style="font-size:24px;margin-right:10px;">
+                                        @Model.AverageRating.ToString("0.0")
+                                    </span>
+                                    <span class="text-warning" style="color:#f7941d;">
+                                        @for (var i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= avgRatingInt)
+                                            {
+                                                <i class="fa fa-star"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fa fa-star-o"></i>
+                                            }
+                                        }
+                                    </span>
+                                </div>
+                                <span class="text-muted ml-3">@reviewsCount reviews</span>
+                            </div>
+                        </div>
+
+                        <div class="reviews__list mb-5">
+                            @if (reviews.Any())
+                            {
+                                foreach (var r in reviews)
+                                {
+                                    <div class="review__item mb-4 pb-4 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <h5 class="mb-0 font-weight-bold">@((r.REVIEW_NAME) ?? "Guest")</h5>
+                                            <small class="text-muted">
+                                                @(r.CREATED_AT.HasValue ? r.CREATED_AT.Value.ToString("dd MMM yyyy, HH:mm") :
+                                                                                        "")
+                                            </small>
+                                        </div>
+                                        <div class="mb-2 text-warning" style="color:#f7941d;">
+                                            @for (var i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= r.RATING)
+                                                {
+                                                    <i class="fa fa-star"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fa fa-star-o"></i>
+                                                }
+                                            }
+                                        </div>
+                                        <p class="mb-0">@r.COMMENT</p>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-center text-muted">
+                                    Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này!
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- Shop Details Section End -->
+
+<!-- Related Section Begin -->
+<section class="related spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="related-title">Related Product</h3>
+            </div>
+        </div>
+        <div class="row">
+            @if (Model.RelatedProducts != null && Model.RelatedProducts.Any())
+            {
+                foreach (var item in Model.RelatedProducts)
+                {
+                    @Html.Partial("~/Views/Shared/_ProductItem.cshtml", item)
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <p class="text-muted">No related products.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<!-- Related Section End -->
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Map biến thể từ server
+            const variantsMap = @Html.Raw(Json.Encode(Model.VariantsMap ?? new Dictionary<string, malefashion.Models.ProductDetailsView.VariantClientDto>()));
+
+            const variantSelectors = document.querySelectorAll('.variant-selector');
+            const priceDisplay = document.getElementById('product-price');
+            const skuDisplay = document.getElementById('product-sku');
+            const variantInput = document.getElementById('selected_variant_id');
+            const addToCartBtn = document.getElementById('btn-add-to-cart');
+
+            const quantityInput = document.getElementById('quantity_input');
+            const stockAlert = document.getElementById('stock-alert');
+
+            let currentMaxStock = @defaultStock;
+
+            function updateVariantInfo() {
+                const selectedSize = document.querySelector('input[name="size"]:checked');
+                const selectedColor = document.querySelector('input[name="color"]:checked');
+
+                // Nếu cần cả size + color
+                if (selectedSize && selectedColor) {
+                    const key = selectedSize.value + '-' + selectedColor.value;
+                    const variant = variantsMap[key];
+
+                    if (variant) {
+                        priceDisplay.innerText = variant.PriceText;
+                        skuDisplay.innerText = variant.Sku;
+                        variantInput.value = variant.Id;
+                        currentMaxStock = variant.Stock;
+
+                        if (currentMaxStock > 0) {
+                            quantityInput.value = 1;
+                            addToCartBtn.disabled = false;
+                            addToCartBtn.innerText = 'add to cart';
+                            addToCartBtn.style.opacity = '1';
+                            addToCartBtn.style.cursor = 'pointer';
+                            stockAlert.style.display = 'none';
+                        } else {
+                            quantityInput.value = 0;
+                            addToCartBtn.disabled = true;
+                            addToCartBtn.innerText = 'Out of Stock';
+                            addToCartBtn.style.opacity = '0.6';
+                            addToCartBtn.style.cursor = 'not-allowed';
+                            stockAlert.style.display = 'none';
+                        }
+                    } else {
+                        priceDisplay.innerText = 'Unavailable';
+                        skuDisplay.innerText = 'N/A';
+                        variantInput.value = '';
+                        addToCartBtn.disabled = true;
+                        addToCartBtn.innerText = 'Unavailable';
+                        addToCartBtn.style.opacity = '0.6';
+                        addToCartBtn.style.cursor = 'not-allowed';
+                        currentMaxStock = 0;
+                        quantityInput.value = 0;
+                        stockAlert.style.display = 'none';
+                    }
+                }
+            }
+
+            // Toggle active class cho size/color
+            variantSelectors.forEach(input => {
+                input.addEventListener('change', function () {
+                    const groupName = this.getAttribute('name');
+                    document.querySelectorAll('input[name="' + groupName + '"]').forEach(el => {
+                        if (el.parentElement) el.parentElement.classList.remove('active');
+                    });
+                    if (this.parentElement) this.parentElement.classList.add('active');
+                    updateVariantInfo();
+                });
+            });
+
+            // Nút tăng/giảm số lượng
+            const incBtn = document.querySelector('.qty-btn.inc');
+            const decBtn = document.querySelector('.qty-btn.dec');
+
+            if (incBtn) {
+                incBtn.addEventListener('click', function () {
+                    let currentValue = parseInt(quantityInput.value) || 0;
+                    if (currentMaxStock <= 0) return;
+                    if (currentValue < currentMaxStock) {
+                        quantityInput.value = currentValue + 1;
+                        stockAlert.style.display = 'none';
+                    } else {
+                        stockAlert.innerText = 'Chỉ còn ' + currentMaxStock + ' sản phẩm trong kho!';
+                        stockAlert.style.display = 'block';
+                    }
+                });
+            }
+
+            if (decBtn) {
+                decBtn.addEventListener('click', function () {
+                    let currentValue = parseInt(quantityInput.value) || 0;
+                    if (currentValue > 1) {
+                        quantityInput.value = currentValue - 1;
+                        stockAlert.style.display = 'none';
+                    }
+                });
+            }
+
+            if (quantityInput) {
+                quantityInput.addEventListener('change', function () {
+                    let val = parseInt(this.value) || 1;
+                    if (val < 1) val = 1;
+                    if (val > currentMaxStock && currentMaxStock > 0) {
+                        val = currentMaxStock;
+                        stockAlert.innerText = 'Chỉ còn ' + currentMaxStock + ' sản phẩm trong kho!';
+                        stockAlert.style.display = 'block';
+                    } else {
+                        stockAlert.style.display = 'none';
+                    }
+                    this.value = val;
+                });
+            }
+
+            // Sao cho form đánh giá (CSS + JS nhỏ)
+            const starContainers = document.querySelectorAll('.rating-css .star-icon');
+            starContainers.forEach(container => {
+                const inputs = container.querySelectorAll('input[type="radio"]');
+                inputs.forEach(input => {
+                    input.addEventListener('change', function () {
+                        updateStars(container, this.value);
+                    });
+                });
+
+                const checkedInput = container.querySelector('input[type="radio"]:checked');
+                if (checkedInput) {
+                    updateStars(container, checkedInput.value);
+                }
+            });
+
+            function updateStars(container, value) {
+                const labels = container.querySelectorAll('label');
+                labels.forEach(l => l.classList.remove('rated'));
+
+                const firstInput = container.querySelector('input');
+                if (!firstInput) return;
+
+                const parts = firstInput.id.split('-');
+                const productId = parts[1];
+
+                for (let i = 1; i <= value; i++) {
+                    const selector = 'label[for="rating' + i + '-' + productId + '"]';
+                    const labelToColor = container.querySelector(selector);
+                    if (labelToColor) labelToColor.classList.add('rated');
+                }
+            }
+
+            // =========================
+            // ADD TO CART (DETAIL PAGE)
+            // =========================
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const variantId = variantInput ? variantInput.value : '';
+                    const qty = parseInt(quantityInput ? quantityInput.value : '1') || 1;
+
+                    if (!variantId) {
+                        alert('Vui lòng chọn size / màu trước khi thêm vào giỏ.');
+                        return;
+                    }
+
+                    fetch('@Url.Action("AddToCart", "Cart")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                        },
+                        body: 'VARIANT_ID=' + encodeURIComponent(variantId) +
+                              '&QUANTITY=' + encodeURIComponent(qty)
+                    })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (!data || !data.success) {
+                                alert('Không thể thêm vào giỏ hàng.');
+                                return;
+                            }
+                            alert('Đã thêm sản phẩm vào giỏ hàng.');
+                            // Nếu có badge số lượng trên header thì cập nhật ở đây (tùy bạn)
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            alert('Có lỗi xảy ra, vui lòng thử lại.');
+                        });
+                });
+            }
+
+            // =========================
+            // ADD / REMOVE WISHLIST
+            // =========================
+            const wishlistBtn = document.querySelector('.wishlist-btn');
+            if (wishlistBtn) {
+                wishlistBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const productId = this.getAttribute('data-id');
+                    if (!productId) return;
+
+                    fetch('@Url.Action("AddToWishlist", "Wishlist")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                        },
+                        body: 'PRODUCT_ID=' + encodeURIComponent(productId)
+                    })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (!data || !data.success) {
+                                alert('Không thể cập nhật wishlist.');
+                                return;
+                            }
+
+                            if (data.state === 'added') {
+                                this.classList.add('active');
+                            } else {
+                                this.classList.remove('active');
+                            }
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            alert('Có lỗi xảy ra, vui lòng thử lại.');
+                        });
+                });
+            }
+        });
+    </script>
+}

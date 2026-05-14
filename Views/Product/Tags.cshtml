@@ -1,0 +1,83 @@
+@using malefashion.Models
+@model ProductsViewModel
+
+@{
+    ViewBag.Title = "Tags";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var p = Model.Product;
+}
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Tags sản phẩm</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Index", "Product")">Quay lại danh sách</a>
+    </div>
+    <div class="small text-muted mb-2">Sản phẩm ID: @p.PRODUCT_ID - @p.PRODUCT_NAME</div>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show p-2 mb-2">
+            @ViewBag.Success <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="POST" action="@Url.Action("SaveTags", "Product")" class="card border-0 shadow-sm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="product_id" value="@p.PRODUCT_ID" />
+        <div class="card-body">
+            <div class="legend-box mb-2">Chọn các thẻ phù hợp cho sản phẩm này.</div>
+
+            <div class="d-flex flex-wrap">
+                @if (Model.AllTags == null || !Model.AllTags.Any())
+                {
+                    <div class="text-muted">Chưa có Tag nào trong hệ thống.</div>
+                }
+                else
+                {
+                    foreach (var tag in Model.AllTags)
+                    {
+                        // Kiểm tra nếu tag này đang có trong danh sách của sản phẩm
+                        var isChecked = Model.CurrentTagIds != null && Model.CurrentTagIds.Contains(tag.TAG_ID);
+                        var checkedAttr = isChecked ? "checked" : "";
+
+                        <label class="tag-check-label">
+                            <input type="checkbox" name="tags" value="@tag.TAG_ID" class="tag-check-input" @checkedAttr />
+                            <span class="tag-check-badge">@tag.TAG_NAME</span>
+                        </label>
+                    }
+                }
+            </div>
+        </div>
+        <div class="card-footer">
+            <button class="btn btn-dark btn-sm">Lưu Tags</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .tag-check-label {
+        cursor: pointer;
+        user-select: none;
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+
+    .tag-check-input {
+        display: none;
+    }
+
+    .tag-check-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        background: #f8f9fa;
+        color: #333;
+        transition: all .2s;
+    }
+
+    .tag-check-input:checked + .tag-check-badge {
+        background: #343a40;
+        color: #fff;
+        border-color: #343a40;
+    }
+</style>

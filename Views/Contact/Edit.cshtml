@@ -1,0 +1,49 @@
+@using malefashion.Models
+@model CONTACTS
+@{
+    ViewBag.Title = "Cập nhật liên hệ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="container-fluid p-0 mt-2">
+    <div class="d-flex align-items-center mb-2">
+        <h5 class="mb-0 me-auto">Cập nhật liên hệ #@Model.CONTACT_ID</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="@Url.Action("Show","Contact", new { id = Model.CONTACT_ID })">Quay lại chi tiết</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {<div class="alert alert-danger">@ViewBag.Error</div>}
+    @if (ViewBag.Success != null)
+    {<div class="alert alert-success">@ViewBag.Success</div>}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <form method="POST" action="@Url.Action("Update","Contact")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="CONTACT_ID" value="@Model.CONTACT_ID" />
+                <div class="mb-3">
+                    <label>Trạng thái xử lý</label>
+                    <select class="form-select form-select-sm" name="STATUS">
+                        <option value="new" @(Model.STATUS == "new" ? "selected" : "")>Mới (New)</option>
+                        <option value="read" @(Model.STATUS == "read" ? "selected" : "")>Đã xem (Read)</option>
+                        <option value="replied" @(Model.STATUS == "replied" ? "selected" : "")>Đã trả lời (Replied)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Người gửi</label>
+                    <input class="form-control form-control-sm" value="@Model.NAME" readonly />
+                </div>
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input class="form-control form-control-sm" value="@Model.EMAIL" readonly />
+                </div>
+                <div class="mb-3">
+                    <label>Nội dung</label>
+                    <textarea class="form-control form-control-sm" rows="5" readonly>@Model.MESSAGE</textarea>
+                </div>
+
+                <button class="btn btn-sm btn-dark">Lưu trạng thái</button>
+            </form>
+        </div>
+    </div>
+</div>
